@@ -8,10 +8,23 @@
     ".": "./src/index.js",
     "./browser": "./src/runtime/md-render.zero.js"
   },
-  "bin": { "mdcz": "./bin/mdcz.js" },
-  "files": ["src", "bin", "README.md"],
-  "engines": { "node": ">=18" },
-  "scripts": { "test": "node --test" },
+  "bin": {
+    "mdcz": "./bin/mdcz.js"
+  },
+  "files": [
+    "src",
+    "bin",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test",
+    "dev": "bash start.sh",
+    "build:pages": "node scripts/build-pages.mjs",
+    "check": "npm test && npm run build:pages && npm pack --dry-run"
+  },
   "dependencies": {},
   "devDependencies": {},
   "repository": {
@@ -21,7 +34,24 @@
   "bugs": {
     "url": "https://github.com/shaonkabir8/zeromd/issues"
   },
-  "homepage": "https://github.com/shaonkabir8/zeromd#readme",
-  "keywords": ["markdown","markdown-converter","markdown-parser","markdown-to-json","markdown-to-html","markdown-to-csv","markdown-to-yaml","bidirectional","zero-dependency","ast","ast-first","parser","serializer","converter","cli","browser-renderer"],
+  "homepage": "https://zeromd.js.org/",
+  "keywords": [
+    "markdown",
+    "markdown-converter",
+    "markdown-parser",
+    "markdown-to-json",
+    "markdown-to-html",
+    "markdown-to-csv",
+    "markdown-to-yaml",
+    "bidirectional",
+    "zero-dependency",
+    "ast",
+    "ast-first",
+    "parser",
+    "serializer",
+    "converter",
+    "cli",
+    "browser-renderer"
+  ],
   "license": "MIT"
 }

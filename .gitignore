@@ -2,3 +2,10 @@ node_modules/
 *.log
 .DS_Store
 coverage/
+/.zeromd-pages/
+
+# Local utility scripts
+zeromd-studio.sh
+scaffolder.sh
+start.sh
+fix.sh

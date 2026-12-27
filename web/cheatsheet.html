@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>zeromd — Cheat Sheet</title>
+  <link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body>
+  <div id="shell"></div>
+  <main class="page-wrap">
+    <h1>Markdown Cheat Sheet</h1>
+    <p class="lead">Everything zeromd supports. All 6 formats in one place.</p>
+
+    <div class="card" style="padding:20px;">
+      <h2 style="font-size:20px;margin-bottom:12px;">Format Matrix</h2>
+      <table style="width:100%;border-collapse:collapse;font-size:13px;">
+        <thead>
+          <tr style="background:#f8fafc;">
+            <th style="border:1px solid #e2e8f0;padding:8px;text-align:left;">Format</th>
+            <th style="border:1px solid #e2e8f0;padding:8px;">Serialize</th>
+            <th style="border:1px solid #e2e8f0;padding:8px;">Deserialize</th>
+            <th style="border:1px solid #e2e8f0;padding:8px;">Lossless</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="border:1px solid #e2e8f0;padding:8px;"><strong>Markdown</b></td><td style="border:1px solid #e2e8f0;padding:8px;text-align:center;">✅</td><td style="border:1px solid #e2e8f0;padding:8px;text-align:center;">✅</td><td style="border:1px solid #e2e8f0;padding:8px;text-align:center;">—</td></tr>
+          <tr><td style="border:1px solid #e2e8f0;padding:8px;"><strong>JSON</strong></td><td style="border:1px solid #e2e8f0;padding:8px;text-align:center;">✅</td><td style="border:1px solid #e2e8f0;padding:8px;text-align:center;">✅</td><td style="border:1px solid #e2e8f0;padding:8px;text-align:center;">✅</td></tr>
+          <tr><td style="border:1px solid #e2e8f0;padding:8px;"><strong>HTML</strong></td><td style="border:1px solid #e2e8f0;padding:8px;text-align:center;">✅</td><td style="border:1px solid #e2e8f0;padding:8px;text-align:center;">✅</td><td style="border:1px solid #e2e8f0;padding:8px;text-align:center;">✅</td></tr>
+          <tr><td style="border:1px solid #e2e8f0;padding:8px;"><strong>YML</strong></td><td style="border:1px solid #e2e8f0;padding:8px;text-align:center;">✅</td><td style="border:1px solid #e2e8f0;padding:8px;text-align:center;">✅</td><td style="border:1px solid #e2e8f0;padding:8px;text-align:center;">✅</td></tr>
+          <tr><td style="border:1px solid #e2e8f0;padding:8px;"><strong>CSV</strong></td><td style="border:1px solid #e2e8f0;padding:8px;text-align:center;">✅</td><td style="border:1px solid #e2e8f0;padding:8px;text-align:center;">✅</td><td style="border:1px solid #e2e8f0;padding:8px;text-align:center;">⚠ lossy</td></tr>
+          <tr><td style="border:1px solid #e2e8f0;padding:8px;"><strong>JS</strong></td><td style="border:1px solid #e2e8f0;padding:8px;text-align:center;">✅</td><td style="border:1px solid #e2e8f0;padding:8px;text-align:center;">✅</td><td style="border:1px solid #e2e8f0;padding:8px;text-align:center;">✅</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card" style="padding:20px;margin-top:14px;">
+      <h2 style="font-size:20px;margin-bottom:12px;">Markdown Syntax</h2>
+      <pre style="background:#f8fafc;padding:16px;border-radius:8px;font-family:var(--mono);font-size:12.5px;line-height:1.7;overflow-x:auto;"># Heading 1
+## Heading 2
+### Heading 3
+
+**bold**  *italic*  ~~strike~~  `inline code`
+
+- bullet list
+- another item
+  - nested item
+
+1. numbered
+2. second
+
+> blockquote line
+
+| Col A | Col B |
+|-------|-------|
+| val 1 | val 2 |
+
+```js
+const x = 1;
+```
+
+[link text](https://example.com "optional title")
+![alt text](image.png "optional title")
+
+---
+</pre>
+    </div>
+
+    <div class="card" style="padding:20px;margin-top:14px;">
+      <h2 style="font-size:20px;margin-bottom:12px;">Lossless Round-trip</h2>
+      <p style="color:#475569;line-height:1.6;font-size:14px;">
+        Enable the <strong>Lossless</strong> checkbox and every non-MD format embeds the original markdown:
+      </p>
+      <ul style="margin:12px 0 0 20px;color:#475569;font-size:13.5px;line-height:1.7;">
+        <li><strong>JSON</strong> — wrapped in <code>{ _meta, ast }</code></li>
+        <li><strong>HTML</strong> — embedded as <code>&lt;!--MD_SOURCE ... MD_SOURCE--&gt;</code> comment</li>
+        <li><strong>YML</strong> — wrapped in <code>{ _meta, ast }</code></li>
+        <li><strong>JS</strong> — <code>raw</code> field contains original markdown</li>
+      </ul>
+    </div>
+  </main>
+
+  <script type="module">
+    import { initDrawer, renderDrawer } from './assets/ui.js';
+    document.getElementById('shell').innerHTML = renderDrawer();
+    initDrawer();
+  </script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>zeromd — Tools</title>
+  <link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body>
+  <div id="shell"></div>
+  <main class="page-wrap">
+    <div id="content"></div>
+  </main>
+  <script type="module">
+    import { convert, parse } from '../src/index.js';
+    import { initDrawer, renderDrawer, showToast, download } from './assets/ui.js';
+
+    document.getElementById('shell').innerHTML = renderDrawer();
+    initDrawer();
+
+    const params = new URLSearchParams(window.location.search);
+    const mode = params.get('mode');
+    const content = document.getElementById('content');
+
+    if (!mode) {
+      // Tools hub
+      content.innerHTML = `
+        <h1>zeromd Tools</h1>
+        <p class="lead">A suite of format conversion and markdown utility tools — powered by zeromd.</p>
+        <div class="tool-grid">
+          <a class="tool-card" href="./index.html?to=html"><h3>HTML Converter</h3><p>Markdown → clean semantic HTML.</p></a>
+          <a class="tool-card" href="./index.html?to=json"><h3>JSON Converter <span class="tag tag-new" style="margin-left:4px;">NEW</span></h3><p>Markdown → AST as JSON.</p></a>
+          <a class="tool-card" href="./index.html?to=csv"><h3>CSV Converter <span class="tag tag-new" style="margin-left:4px;">NEW</span></h3><p>Markdown → CSV (blocks mode).</p></a>
+          <a class="tool-card" href="./index.html?to=yml"><h3>YML Converter <span class="tag tag-new" style="margin-left:4px;">NEW</span></h3><p>Markdown → YAML.</p></a>
+          <a class="tool-card" href="./index.html?to=js"><h3>JS Converter <span class="tag tag-new" style="margin-left:4px;">NEW</span></h3><p>Markdown → browser-ready JS module.</p></a>
+          <a class="tool-card" href="./ast-inspector.html"><h3>AST Inspector</h3><p>Inspect the parsed AST tree.</p></a>
+          <a class="tool-card" href="./index.html?to=md"><h3>Markdown Formatter</h3><p>Normalize and re-emit markdown.</p></a>
+          <a class="tool-card" href="./js-embed.html"><h3>JS Embed Generator</h3><p>Copy-paste snippet for browser embedding.</p></a>
+          <a class="tool-card" href="./tool.html?mode=table"><h3>Table Generator</h3><p>Build markdown tables visually.</p></a>
+          <a class="tool-card" href="./tool.html?mode=toc"><h3>TOC Generator</h3><p>Build table of contents from headings.</p></a>
+          <a class="tool-card" href="./tool.html?mode=readme"><h3>README Generator</h3><p>Fill a form → get a README.</p></a>
+        </div>
+      `;
+    } else if (mode === 'table') {
+      content.innerHTML = `
+        <h1>Table Generator</h1>
+        <p class="lead">Build a markdown table. Add rows/columns, then copy the output.</p>
+        <div class="form-group">
+          <label>Rows × Columns</label>
+          <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;">
+            <input type="number" id="rows" value="3" min="1" max="20" style="width:80px;">
+            <span>×</span>
+            <input type="number" id="cols" value="3" min="1" max="8" style="width:80px;">
+            <button class="btn btn-primary" id="build">Build</button>
+          </div>
+        </div>
+        <div id="grid-wrap" style="overflow-x:auto;margin-bottom:14px;"></div>
+        <div class="form-group">
+          <label>Markdown Output</label>
+          <pre class="mono-box" id="md-out">| Col 1 | Col 2 | Col 3 |\n| --- | --- | --- |\n| | | |</pre>
+        </div>
+        <button class="btn btn-primary" id="copy">Copy Markdown</button>
+      `;
+      const build = () => {
+        const r = Math.max(1, parseInt(document.getElementById('rows').value) || 3);
+        const c = Math.max(1, parseInt(document.getElementById('cols').value) || 3);
+        const gw = document.getElementById('grid-wrap');
+        gw.innerHTML = '<table style="border-collapse:collapse;width:100%;"><tbody></tbody></table>';
+        const tbody = gw.querySelector('tbody');
+        for (let i = 0; i < r; i++) {
+          const tr = document.createElement('tr');
+          for (let j = 0; j < c; j++) {
+            const td = document.createElement('td');
+            td.style.border = '1px solid #cbd5e1';
+            td.style.padding = '4px';
+            const inp = document.createElement('input');
+            inp.type = 'text';
+            inp.placeholder = i === 0 ? 'Col ' + (j+1) : '';
+            inp.style.width = '100%';
+            inp.style.border = 'none';
+            inp.style.padding = '4px';
+            inp.style.fontSize = '13px';
+            inp.addEventListener('input', update);
+            td.appendChild(inp);
+            tr.appendChild(td);
+          }
+          tbody.appendChild(tr);
+        }
+        update();
+      };
+      const update = () => {
+        const gw = document.getElementById('grid-wrap');
+        const rows = Array.from(gw.querySelectorAll('tr'));
+        const vals = rows.map((tr) => Array.from(tr.querySelectorAll('input')).map((i) => i.value || ' '));
+        if (!vals.length) return;
+        const header = vals[0];
+        const sep = header.map(() => '---');
+        const body = vals.slice(1);
+        const md = '| ' + header.join(' | ') + ' |\n| ' + sep.join(' | ') + ' |\n' + body.map((r) => '| ' + r.join(' | ') + ' |').join('\n');
+        document.getElementById('md-out').textContent = md;
+      };
+      document.getElementById('build').addEventListener('click', build);
+      document.getElementById('copy').addEventListener('click', () => {
+        navigator.clipboard.writeText(document.getElementById('md-out').textContent).then(() => showToast('✓ Copied table'));
+      });
+      build();
+    } else if (mode === 'toc') {
+      content.innerHTML = `
+        <h1>TOC Generator</h1>
+        <p class="lead">Paste markdown. Get a nested table of contents from headings.</p>
+        <div class="form-group">
+          <label>Markdown Source</label>
+          <textarea id="src" placeholder="# Heading 1&#10;## Subheading&#10;### Sub-subheading"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Table of Contents</label>
+          <pre class="mono-box" id="out"># Paste markdown above</pre>
+        </div>
+        <button class="btn btn-primary" id="copy">Copy TOC</button>
+      `;
+      const src = document.getElementById('src');
+      const out = document.getElementById('out');
+      const update = () => {
+        try {
+          const ast = parse(src.value || '');
+          const headings = [];
+          const walk = (n) => {
+            if (n.type === 'heading') {
+              const text = (n.children || []).map((c) => c.type === 'text' ? c.value : '').join('');
+              headings.push({ depth: n.depth, text });
+            }
+            if (Array.isArray(n.children)) n.children.forEach(walk);
+          };
+          walk(ast);
+          const toc = headings.map((h) => '  '.repeat(h.depth - 1) + '- [' + h.text + '](#' + h.text.toLowerCase().replace(/[^a-z0-9]+/g, '-') + ')').join('\n');
+          out.textContent = toc || '(no headings found)';
+        } catch (e) { out.textContent = 'Error: ' + e.message; }
+      };
+      src.addEventListener('input', update);
+      document.getElementById('copy').addEventListener('click', () => navigator.clipboard.writeText(out.textContent).then(() => showToast('✓ Copied TOC')));
+      update();
+    } else if (mode === 'readme') {
+      content.innerHTML = `
+        <h1>README Generator</h1>
+        <p class="lead">Fill the form, get a README.md — ready to paste.</p>
+        <div class="form-group"><label>Project Name</label><input type="text" id="f-name" placeholder="my-project"></div>
+        <div class="form-group"><label>Tagline</label><input type="text" id="f-tag" placeholder="One-line description"></div>
+        <div class="form-group"><label>Install</label><input type="text" id="f-inst" placeholder="npm install my-project"></div>
+        <div class="form-group"><label>Usage snippet</label><textarea id="f-use" placeholder="import { foo } from 'my-project';"></textarea></div>
+        <div class="form-group"><label>License</label><input type="text" id="f-lic" placeholder="MIT"></div>
+        <div class="form-group"><label>README.md</label><pre class="mono-box" id="out"></pre></div>
+        <button class="btn btn-primary" id="copy">Copy README</button>
+      `;
+      const generate = () => {
+        const name = document.getElementById('f-name').value || 'my-project';
+        const tag = document.getElementById('f-tag').value || 'A short description.';
+        const inst = document.getElementById('f-inst').value || 'npm install ' + name;
+        const use = document.getElementById('f-use').value || '';
+        const lic = document.getElementById('f-lic').value || 'MIT';
+        const md = `# ${name}\n\n${tag}\n\n## Install\n\n\`\`\`bash\n${inst}\n\`\`\`\n\n## Usage\n\n\`\`\`js\n${use}\n\`\`\`\n\n## License\n\n${lic}\n`;
+        document.getElementById('out').textContent = md;
+      };
+      ['f-name','f-tag','f-inst','f-use','f-lic'].forEach((id) => document.getElementById(id).addEventListener('input', generate));
+      document.getElementById('copy').addEventListener('click', () => navigator.clipboard.writeText(document.getElementById('out').textContent).then(() => showToast('✓ Copied README')));
+      generate();
+    }
+  </script>
+</body>
+</html>

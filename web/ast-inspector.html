@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>zeromd — AST Inspector</title>
+  <link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body>
+  <div id="shell"></div>
+  <main class="page-wrap">
+    <h1>AST Inspector</h1>
+    <p class="lead">Paste markdown, see the parsed tree. This is the <code>parse()</code> output that powers every format.</p>
+    <div class="split">
+      <div class="form-group">
+        <label>Markdown Source</label>
+        <textarea id="src" style="min-height:260px;font-family:var(--mono);"># Hello
+
+A paragraph with **bold** and *italic*.
+
+- item 1
+- item 2
+
+> a quote
+</textarea>
+      </div>
+      <div class="form-group">
+        <label>AST (JSON) — <span id="stat"></span></label>
+        <pre class="mono-box" id="out" style="max-height:420px;">(empty)</pre>
+      </div>
+    </div>
+    <button class="btn btn-primary" id="copy">Copy AST</button>
+  </main>
+
+  <script type="module">
+    import { parse } from '../src/index.js';
+    import { initDrawer, renderDrawer, showToast } from './assets/ui.js';
+    document.getElementById('shell').innerHTML = renderDrawer();
+    initDrawer();
+
+    const src = document.getElementById('src');
+    const out = document.getElementById('out');
+    const stat = document.getElementById('stat');
+
+    const update = () => {
+      try {
+        const ast = parse(src.value || '');
+        let count = 0;
+        const walk = (n) => { count++; if (Array.isArray(n.children)) n.children.forEach(walk); if (Array.isArray(n.items)) n.items.forEach(walk); };
+        walk(ast);
+        out.textContent = JSON.stringify(ast, null, 2);
+        stat.textContent = count + ' nodes';
+        stat.className = 'chip-status ok';
+      } catch (e) {
+        out.textContent = 'Error: ' + e.message;
+        stat.textContent = 'error';
+        stat.className = 'chip-status err';
+      }
+    };
+    src.addEventListener('input', update);
+    document.getElementById('copy').addEventListener('click', () => navigator.clipboard.writeText(out.textContent).then(() => showToast('✓ Copied AST')));
+    update();
+  </script>
+</body>
+</html>
