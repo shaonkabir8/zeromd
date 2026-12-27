@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>zeromd — JS Embed Generator</title>
+  <link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body>
+  <div id="shell"></div>
+  <main class="page-wrap">
+    <h1>JS Embed Generator</h1>
+    <p class="lead">Generate a browser-ready JS file from markdown. Drop it into any HTML page.</p>
+    <div class="form-group">
+      <label>Markdown Source</label>
+      <textarea id="src" style="min-height:200px;font-family:var(--mono);"># Hello World
+
+This **markdown** renders via zeromd.
+
+- Zero dependencies
+- Works offline</textarea>
+    </div>
+    <div class="split">
+      <div class="form-group">
+        <label>Embed Snippet (copy-paste into HTML)</label>
+        <pre class="mono-box" id="snippet" style="max-height:240px;"></pre>
+        <button class="btn btn-primary" id="copy-snippet">Copy Snippet</button>
+      </div>
+      <div class="form-group">
+        <label>Generated JS File (post.md.js)</label>
+        <pre class="mono-box" id="jsout" style="max-height:240px;"></pre>
+        <button class="btn btn-primary" id="copy-js">Copy JS</button>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { convert } from '../src/index.js';
+    import { initDrawer, renderDrawer, showToast, download } from './assets/ui.js';
+    document.getElementById('shell').innerHTML = renderDrawer();
+    initDrawer();
+
+    const src = document.getElementById('src');
+    const snippet = document.getElementById('snippet');
+    const jsout = document.getElementById('jsout');
+
+    const update = () => {
+      try {
+        const md = src.value || '';
+        const js = convert(md, 'js', { originalMarkdown: md });
+        jsout.textContent = js;
+        snippet.textContent = '<div data-md-src="./post.md.js"></div>\n<script src="./node_modules/zeromd/src/runtime/md-render.zero.js"><\/script>';
+      } catch (e) {
+        jsout.textContent = 'Error: ' + e.message;
+      }
+    };
+    src.addEventListener('input', update);
+    document.getElementById('copy-snippet').addEventListener('click', () => {
+      navigator.clipboard.writeText(snippet.textContent).then(() => showToast('✓ Copied snippet'));
+    });
+    document.getElementById('copy-js').addEventListener('click', () => {
+      navigator.clipboard.writeText(jsout.textContent).then(() => showToast('✓ Copied JS'));
+    });
+    update();
+  </script>
+</body>
+</html>

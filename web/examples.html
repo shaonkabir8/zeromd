@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>zeromd — Examples</title>
+  <link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body>
+  <div id="shell"></div>
+  <main class="page-wrap">
+    <h1>Examples</h1>
+    <p class="lead">Click any card to open it in the Editor with the right formats preselected.</p>
+    <div class="tool-grid" id="grid"></div>
+  </main>
+
+  <script type="module">
+    import { initDrawer, renderDrawer } from './assets/ui.js';
+    document.getElementById('shell').innerHTML = renderDrawer();
+    initDrawer();
+
+    const EXAMPLES = [
+      { to: 'html', from: 'md', title: 'Markdown → HTML', desc: 'Rendered semantic HTML output with all formatting preserved.' },
+      { to: 'json', from: 'md', title: 'Markdown → JSON', desc: 'AST as pretty JSON. Full structure, easy to inspect.' },
+      { to: 'csv', from: 'md', title: 'Markdown → CSV', desc: 'Blocks mode — one row per block. Best-effort round-trip.' },
+      { to: 'yml', from: 'md', title: 'Markdown → YML', desc: 'Human-readable YAML. Lossless with the Lossless checkbox.' },
+      { to: 'js', from: 'md', title: 'Markdown → JS', desc: 'Browser-ready module that populates window.__ZEROMD__.' },
+      { to: 'md', from: 'json', title: 'JSON → Markdown', desc: 'Reverse path: paste a JSON AST and get markdown back.' },
+      { to: 'md', from: 'yml', title: 'YML → Markdown', desc: 'Round-trip through YAML losslessly.' },
+      { to: 'html', from: 'md', title: 'Markdown → Full HTML', desc: 'Use the Full checkbox for a complete document.' },
+    ];
+
+    const grid = document.getElementById('grid');
+    grid.innerHTML = EXAMPLES.map((e) =>
+      `<a class="tool-card" href="./index.html?from=${e.from}&to=${e.to}">
+        <h3>${e.title}</h3>
+        <p>${e.desc}</p>
+        <span class="tag tag-new">from=${e.from} → to=${e.to}</span>
+      </a>`
+    ).join('');
+  </script>
+</body>
+</html>

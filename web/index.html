@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>zeromd — Markdown Live Editor</title>
+  <link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body>
+  <div id="shell"></div>
+
+  <main id="view-editor">
+    <section class="card">
+      <div class="card-toolbar">
+        <span class="card-title">Editor</span>
+        <div class="toolbar-actions">
+          <div class="fmt-chips">
+            <button class="fmt-chip" data-f="auto" title="Auto-detect">Auto</button>
+            <button class="fmt-chip" data-f="md" title="Markdown">MD</button>
+            <button class="fmt-chip" data-f="json" title="JSON">JSON</button>
+            <button class="fmt-chip" data-f="csv" title="CSV">CSV</button>
+            <button class="fmt-chip" data-f="html" title="HTML">HTML</button>
+            <button class="fmt-chip" data-f="yml" title="YAML">YML</button>
+            <button class="fmt-chip" data-f="js" title="JS">JS</button>
+          </div>
+          <button class="icon-btn" id="btn-clear" title="Clear">
+            <svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14zM10 11v6M14 11v6"/></svg>
+          </button>
+          <button class="icon-btn" id="btn-copy-editor" title="Copy Markdown">
+            <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+          <button class="open-file-btn" id="btn-open-file">
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Open file
+          </button>
+          <button class="icon-btn" id="btn-save-editor" title="Download .md">
+            <svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          </button>
+          <button class="icon-btn" id="btn-export-html" title="Export HTML">
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="editor-wrap">
+        <pre id="editor-highlight" class="editor-highlight" aria-hidden="true"></pre>
+        <textarea id="md-editor" class="editor-textarea" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="# Hello&#10;&#10;Paste markdown, JSON, CSV, HTML, YML or JS here..."></textarea>
+      </div>
+      <div class="card-footer dark-footer">
+        <span id="editor-stats">0 words · 0 characters</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-toolbar">
+        <span class="card-title">Live preview</span>
+        <div class="toolbar-actions">
+          <div class="fmt-chips">
+            <button class="fmt-chip" data-tgt="md" title="Markdown">MD</button>
+            <button class="fmt-chip" data-tgt="html" title="HTML">HTML</button>
+            <button class="fmt-chip" data-tgt="json" title="JSON">JSON</button>
+            <button class="fmt-chip" data-tgt="csv" title="CSV">CSV</button>
+            <button class="fmt-chip" data-tgt="yml" title="YAML">YML</button>
+            <button class="fmt-chip" data-tgt="js" title="JS">JS</button>
+          </div>
+          <label style="display:inline-flex;align-items:center;gap:4px;font-size:11px;color:#64748b;">
+            <input type="checkbox" id="opt-lossless"> Lossless
+          </label>
+          <label style="display:inline-flex;align-items:center;gap:4px;font-size:11px;color:#64748b;">
+            <input type="checkbox" id="opt-full"> Full
+          </label>
+          <button class="icon-btn" id="btn-copy-preview" title="Copy output">
+            <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+          <button class="icon-btn" id="btn-toggle-raw" title="Toggle raw output">
+            <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </button>
+          <button class="icon-btn" id="btn-download-preview" title="Download output">
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="live-preview" class="preview-body"></div>
+      <pre id="raw-preview" class="raw-body" hidden></pre>
+      <div class="card-footer light-footer">
+        <span id="preview-chars">0 characters</span>
+      </div>
+    </section>
+  </main>
+
+  <input type="file" id="file-picker" accept=".md,.markdown,.json,.csv,.html,.htm,.yml,.yaml,.js,.txt" hidden>
+
+  <script type="module" src="./assets/editor.js"></script>
+</body>
+</html>

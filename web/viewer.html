@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>zeromd — Viewer</title>
+  <link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body>
+  <div id="shell"></div>
+
+  <main id="view-viewer">
+    <article id="viewer-doc" class="viewer-doc"></article>
+    <div id="drop-zone" style="max-width:560px;margin:20px auto;padding:20px;border:2px dashed #cbd5e1;border-radius:12px;text-align:center;color:#64748b;font-size:13px;">
+      Drop a .md / .json / .csv / .html / .yml / .js file here — or use the Editor to open one.
+    </div>
+  </main>
+
+  <input type="file" id="file-picker" accept=".md,.markdown,.json,.csv,.html,.htm,.yml,.yaml,.js,.txt" hidden>
+
+  <script type="module">
+    import { convert, detectFormat } from '../src/index.js';
+    import { showPreview } from './assets/preview.js';
+    import { $, initDrawer, loadDraft, showToast, renderDrawer } from './assets/ui.js';
+
+    document.getElementById('shell').innerHTML = renderDrawer();
+    initDrawer();
+
+    const docEl = $('#viewer-doc');
+    const SAMPLE = `# Modern Technology Stack
+
+zeromd is built with cutting-edge zero-dependency JavaScript to ensure fast performance, reliable functionality, and an exceptional user experience across all devices and platforms.
+
+- AST-First Core | Modern, spec-compliant Markdown parsing
+- Multi-Format Engine | Bidirectional JSON, CSV, HTML, YML & JS conversion
+- 3 KB Browser Runtime | Responsive rendering and fast styling
+
+> ## Performance & Security
+> Zero runtime dependencies, strict HTML escaping, and deterministic AST serialization keep every conversion fast, safe, and portable across devices.`;
+
+    function renderFromContent(text, fromFmt) {
+      const fmt = fromFmt || detectFormat(text);
+      try {
+        const html = convert(text, 'html', { fromFormat: fmt });
+        showPreview(docEl, html);
+        // Style UL > LI cards like screenshot 1
+        docEl.querySelectorAll('ul').forEach((ul) => {
+          ul.style.listStyle = 'none';
+          ul.style.padding = '0';
+          ul.style.display = 'flex';
+          ul.style.flexDirection = 'column';
+          ul.style.gap = '14px';
+          ul.style.margin = '22px 0';
+        });
+        // Keep list content as DOM; do not reparse it as HTML.
+        docEl.querySelectorAll('blockquote').forEach((bq) => {
+          if (bq.querySelector('h2')) {
+            bq.style.borderLeft = 'none';
+            bq.style.background = '#eff4ff';
+            bq.style.border = '1px solid #e0eaff';
+            bq.style.borderRadius = '14px';
+            bq.style.padding = '20px';
+          }
+        });
+      } catch (err) {
+        docEl.innerHTML = '<div class="error-banner">⚠ ' + (err.message || 'render failed').replace(/</g, '&lt;') + '</div>';
+      }
+    }
+
+    // Load from localStorage handoff or sample
+    const draft = loadDraft('zeromd:editor:draft', SAMPLE);
+    renderFromContent(draft);
+
+    // Drag-drop
+    const dz = $('#drop-zone');
+    document.addEventListener('dragover', (e) => { e.preventDefault(); });
+    document.addEventListener('drop', (e) => {
+      e.preventDefault();
+      const file = e.dataTransfer?.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        renderFromContent(reader.result);
+        showToast('✓ Loaded ' + file.name);
+      };
+      reader.readAsText(file);
+    });
+    dz?.addEventListener('click', () => $('#file-picker').click());
+    $('#file-picker')?.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        renderFromContent(reader.result);
+        showToast('✓ Loaded ' + file.name);
+      };
+      reader.readAsText(file);
+    });
+  </script>
+</body>
+</html>
