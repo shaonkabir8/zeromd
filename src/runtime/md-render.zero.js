@@ -1,8 +1,15 @@
 (function (g) {
+  var autoMounted = new WeakSet();
   function el(tag, attrs, children) {
     var e = document.createElement(tag);
     if (attrs) {
       for (var k in attrs) {
+        if ((k === 'href' || k === 'src') && attrs[k]) {
+          try {
+            var url = new URL(attrs[k], document.baseURI);
+            if (url.protocol !== 'http:' && url.protocol !== 'https:') continue;
+          } catch (_) { continue; }
+        }
         if (attrs[k] !== null && attrs[k] !== undefined && attrs[k] !== '') e.setAttribute(k, String(attrs[k]));
       }
     }
@@ -200,7 +207,11 @@
 
   function autoMount() {
     var srcEls = document.querySelectorAll('[data-md-src]');
-    Array.prototype.forEach.call(srcEls, function (e) { mount(e, { src: e.getAttribute('data-md-src') }); });
+    Array.prototype.forEach.call(srcEls, function (e) {
+      if (autoMounted.has(e)) return;
+      autoMounted.add(e);
+      mount(e, { src: e.getAttribute('data-md-src') });
+    });
     var inlineEls = document.querySelectorAll('[data-md]');
     Array.prototype.forEach.call(inlineEls, function (e) {
       renderToDom(parse(e.getAttribute('data-md')), e);
