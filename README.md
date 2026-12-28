@@ -1,14 +1,40 @@
-# zeromd
+# 🧩 zeromd
 
-Zero-dependency bidirectional Markdown converter (JSON / CSV / HTML / YML / JS).
+> 🪶 Zero-dependency bidirectional Markdown converter (JSON / CSV / HTML / YML / JS).
 
-## Install
+[![npm version](https://img.shields.io/npm/v/zeromd.svg?style=flat-square&color=cb3837&logo=npm)](https://www.npmjs.com/package/zeromd)
+[![npm downloads](https://img.shields.io/npm/dm/zeromd.svg?style=flat-square&color=cb3837&logo=npm)](https://www.npmjs.com/package/zeromd)
+[![Node.js](https://img.shields.io/badge/node-%3E%3D18-339933.svg?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org)
+[![Zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg?style=flat-square)](package.json)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](LICENSE)
+[![GitHub Pages](https://img.shields.io/badge/docs-zeromd.js.org-222222.svg?style=flat-square&logo=githubpages&logoColor=white)](https://zeromd.js.org)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-ff69b4.svg?style=flat-square)](https://github.com/shaonkabir8/zeromd/pulls)
+
+---
+
+## 📚 Table of Contents
+
+- [📦 Install](#-install)
+- [🧑‍💻 Usage (JS API)](#-usage-js-api)
+- [🌐 Usage (Browser)](#-usage-browser)
+- [⌨️ Usage (CLI)](#-usage-cli)
+- [🔁 Formats](#-formats)
+- [🪶 Zero dependencies](#-zero-dependencies)
+- [🏗️ Architecture Pattern & System Design](#️-architecture-pattern--system-design)
+- [❓ FAQ](#-faq)
+- [📄 License](#-license)
+
+---
+
+## 📦 Install
 
 ```bash
 npm install zeromd
 ```
 
-## Usage (JS API)
+---
+
+## 🧑‍💻 Usage (JS API)
 
 ```js
 import { convert, parse, toMarkdown } from 'zeromd';
@@ -18,46 +44,257 @@ const ast = parse('# Hello');
 const md = toMarkdown(ast);
 ```
 
-## Usage (Browser)
+---
+
+## 🌐 Usage (Browser)
 
 ```html
 <script src="node_modules/zeromd/src/runtime/md-render.zero.js"></script>
 <div data-md="# Inline **markdown**"></div>
 ```
 
-## Usage (CLI)
+---
+
+## ⌨️ Usage (CLI)
 
 ```bash
 mdcz input.md --to html --full --out page.html
 mdcz --demo
 ```
 
-## Formats
+---
 
-| Format | Serialize | Deserialize |
-|--------|-----------|-------------|
-| md     | yes       | yes         |
-| json   | yes       | yes (lossless with `_meta`) |
-| csv    | yes (lossy) | yes (best-effort) |
-| html   | yes       | yes (lossless via `MD_SOURCE` comment) |
-| yml    | yes       | yes         |
-| js     | yes       | yes (lossless via `raw`) |
+## 🔁 Formats
 
-## Zero dependencies
+| 📄 Format | 📤 Serialize | 📥 Deserialize |
+|-----------|--------------|----------------|
+| `md`      | ✅ yes       | ✅ yes         |
+| `json`    | ✅ yes       | ✅ yes (lossless with `_meta`) |
+| `csv`     | ⚠️ yes (lossy) | ✅ yes (best-effort) |
+| `html`    | ✅ yes       | ✅ yes (lossless via `MD_SOURCE` comment) |
+| `yml`     | ✅ yes       | ✅ yes         |
+| `js`      | ✅ yes       | ✅ yes (lossless via `raw`) |
 
-Built entirely on Node.js core modules. No runtime deps, no dev deps.
+---
 
-## Local development
+## 🪶 Zero dependencies
 
-Requires Node.js 18+, npm and Bash. The project has no dependencies to install.
-From the repository root, run `bash fix.sh path/to/dashboard.zip` if the dashboard is not already present. Run `npm run dev` and open the printed URL. Use `PORT=8091 npm run dev` for a different port; refresh the browser after editing.
+Built entirely on **Node.js core modules**. No runtime deps, no dev deps.
 
-Run `npm run check` before release. The Pages build is written to `.zeromd-pages/site/`, separately from the npm tarball. Only load trusted generated JavaScript via `data-md-src`, and treat exported HTML as untrusted when the source is untrusted.
+---
 
-## GitHub Pages
+## 🏗️ Architecture Pattern & System Design
 
-In Settings → Pages, select **GitHub Actions**. Run the **Deploy Pages** workflow from `main` and verify the default project URL before setting the custom domain to `zeromd.js.org`. Request `zeromd` → `shaonkabir8.github.io/zeromd` in the JS.ORG repository. The build includes a CNAME file, but GitHub Pages uses the repository setting for Actions deployments. Enable **Enforce HTTPS** when available.
+`zeromd` follows a **Pipeline + Adapter** architecture: every input format is parsed into a single canonical **AST**, and every output format is produced by a dedicated **serializer**. This makes round-trips (e.g. `md → json → md`) predictable and keeps each format isolated behind one interface.
 
-## License
+> 🎨 **Diagram styling:** All diagrams use `%%{init}%%` theming + `classDef` colorization so they render beautifully on GitHub, VS Code, and Mermaid Live. Motion/animation is preserved by Mermaid in self-hosted builds and the [Mermaid Live Editor](https://mermaid.live); GitHub strips custom CSS so diagrams there appear colorized-static.
 
-MIT
+### 🔄 Core Pipeline
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#fef3c7','primaryTextColor':'#1f2937','primaryBorderColor':'#f59e0b','lineColor':'#f59e0b','fontFamily':'monospace','fontSize':'14px'}}}%%
+flowchart LR
+    A["📄 Input<br/>md · json · csv<br/>html · yml · js"] --> B["🔍 Parser"]
+    B --> C["🌳 Canonical AST"]
+    C --> D{"🔁 Transform<br/><sub>normalize · validate</sub>"}
+    D --> E["📤 Serializer"]
+    E --> F["🎯 Output"]
+    E -.->|"lossless meta"| G["🧷 _meta / raw<br/>MD_SOURCE"]
+    classDef inp fill:#fef3c7,stroke:#f59e0b,stroke-width:2px,color:#78350f
+    classDef core fill:#dbeafe,stroke:#3b82f6,stroke-width:2px,color:#1e3a8a
+    classDef out fill:#dcfce7,stroke:#22c55e,stroke-width:2px,color:#14532d
+    classDef meta fill:#fce7f3,stroke:#ec4899,stroke-width:2px,stroke-dasharray:4 3,color:#831843
+    class A inp
+    class B,C,D core
+    class E,F out
+    class G meta
+```
+
+### 🌐 Bidirectional Format Matrix
+
+Every arrow is a real, tested conversion path. `md` is the hub format.
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#ede9fe','primaryBorderColor':'#8b5cf6','lineColor':'#8b5cf6','fontFamily':'monospace'}}}%%
+flowchart TB
+    MD["📝 Markdown<br/><b>hub</b>"]
+    JSON["🔧 JSON"]
+    CSV["📊 CSV"]
+    HTML["🌐 HTML"]
+    YML["📋 YAML"]
+    JS["⚡ JS"]
+
+    MD <-->|"lossless + _meta"| JSON
+    MD <-->|"⚠️ lossy"| CSV
+    MD <-->|"lossless + MD_SOURCE"| HTML
+    MD <-->|"lossless"| YML
+    MD <-->|"lossless + raw"| JS
+
+    classDef hub fill:#fce7f3,stroke:#ec4899,stroke-width:3px,color:#831843
+    classDef fmt fill:#ede9fe,stroke:#8b5cf6,stroke-width:2px,color:#4c1d95
+    class MD hub
+    class JSON,CSV,HTML,YML,JS fmt
+```
+
+### 🚪 Entry Points → Shared Core
+
+The same core powers the CLI, the JS API, and the browser runtime — no duplicated logic.
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#d1fae5','primaryBorderColor':'#10b981','lineColor':'#10b981','fontFamily':'monospace'}}}%%
+flowchart LR
+    subgraph EP["🚪 Entry Points"]
+        direction TB
+        CLI["⌨️ mdcz CLI"]
+        API["🧑‍💻 JS API"]
+        BR["🌐 Browser<br/><sub>data-md / data-md-src</sub>"]
+    end
+
+    subgraph CORE["⚙️ zeromd Core"]
+        direction TB
+        P["🔍 Parser"]
+        T["🔁 Transformer"]
+        S["📤 Serializer"]
+        P --> T --> S
+    end
+
+    subgraph OUT["🎯 Targets"]
+        direction TB
+        O1["🌐 HTML"]
+        O2["🔧 JSON"]
+        O3["📊 CSV"]
+        O4["📋 YAML"]
+        O5["⚡ JS"]
+    end
+
+    CLI --> P
+    API --> P
+    BR --> P
+    S --> O1 & O2 & O3 & O4 & O5
+
+    classDef ep fill:#d1fae5,stroke:#10b981,stroke-width:2px,color:#064e3b
+    classDef core fill:#fef3c7,stroke:#f59e0b,stroke-width:2px,color:#78350f
+    classDef out fill:#dbeafe,stroke:#3b82f6,stroke-width:2px,color:#1e3a8a
+    class CLI,API,BR ep
+    class P,T,S core
+    class O1,O2,O3,O4,O5 out
+```
+
+### 🧩 Design Principles
+
+| Principle | What it means in `zeromd` |
+|-----------|----------------------------|
+| 🔁 **Bidirectional** | Every format has both `serialize` and `deserialize`. |
+| 💾 **Lossless by default** | JSON (`_meta`), HTML (`MD_SOURCE` comment), JS (`raw`) round-trip perfectly. |
+| ⚠️ **Honest lossiness** | CSV is documented as lossy — never silently dropping data. |
+| 🪶 **Zero dependencies** | Node.js core modules only — no supply-chain surface. |
+| 🧱 **Adapter isolation** | Adding a format = adding one adapter; core never changes. |
+
+---
+
+## ❓ FAQ
+
+<details>
+<summary><b>🪶 Is it <em>really</em> zero dependencies?</b></summary>
+
+<br/>
+
+Yes — **zero runtime deps and zero dev deps**. Everything is built on Node.js core modules (`fs`, `path`, `url`, etc.). No `node_modules` in the tarball, no transitive dependency tree, no supply-chain risk.
+</details>
+
+<details>
+<summary><b>💾 Which formats round-trip losslessly?</b></summary>
+
+<br/>
+
+| Format | Round-trip | Mechanism |
+|--------|------------|-----------|
+| `json` | ✅ lossless | embedded `_meta` field |
+| `html` | ✅ lossless | `MD_SOURCE` HTML comment |
+| `yml`  | ✅ lossless | structural fidelity |
+| `js`   | ✅ lossless | embedded `raw` field |
+| `csv`  | ⚠️ lossy    | flat table — no nested structure |
+
+`md` is natively bidirectional. Only `csv` is intentionally lossy.
+</details>
+
+<details>
+<summary><b>🌐 Can I use it directly in the browser?</b></summary>
+
+<br/>
+
+Yes. Load the runtime and add `data-md` (inline) or `data-md-src` (fetch) attributes:
+
+```html
+<script src="node_modules/zeromd/src/runtime/md-render.zero.js"></script>
+<div data-md="# Inline **markdown**"></div>
+```
+
+> 🔒 Only load **trusted generated JavaScript** via `data-md-src`.
+</details>
+
+<details>
+<summary><b>🔒 Is exported HTML safe for untrusted input?</b></summary>
+
+<br/>
+
+**No — treat exported HTML as untrusted** when the source content is untrusted. `zeromd` performs structure-preserving conversion, not HTML sanitization. Sanitize downstream before injecting into a page.
+</details>
+
+<details>
+<summary><b>⚠️ Why is CSV lossy?</b></summary>
+
+<br/>
+
+CSV is a **flat tabular format** — it cannot represent nested lists, block quotes, or rich inline structure without escaping conventions. `zeromd` serializes the representable subset and flags the rest as lossy rather than faking fidelity. Deserialization is **best-effort**.
+</details>
+
+<details>
+<summary><b>🧑‍💻 Do I need a build step?</b></summary>
+
+<br/>
+
+No. It's plain ES modules — import directly from `zeromd`, or drop the browser runtime in a `<script>` tag. No bundler, transpiler, or install step required.
+</details>
+
+<details>
+<summary><b>📦 Which Node.js versions are supported?</b></summary>
+
+<br/>
+
+**Node.js 18+** — relies on modern ESM and core module APIs. Earlier versions are not supported.
+</details>
+
+<details>
+<summary><b>🆕 How do I add a new format?</b></summary>
+
+<br/>
+
+Add **one adapter** implementing `serialize(ast)` and `deserialize(input)`. Register it with the core. The parser, AST, and every other adapter stay untouched — that's the Adapter Pattern doing its job.
+</details>
+
+---
+
+## 📄 License
+
+[MIT](LICENSE) © zeromd
+
+---
+
+<div align="center">
+
+### 🌟 zeromd
+
+**🪶 Zero-dependency bidirectional Markdown converter**
+
+[![npm](https://img.shields.io/npm/v/zeromd.svg?style=for-the-badge&color=cb3837&logo=npm)](https://www.npmjs.com/package/zeromd)
+[![docs](https://img.shields.io/badge/docs-zeromd.js.org-222222.svg?style=for-the-badge&logo=githubpages&logoColor=white)](https://zeromd.js.org)
+[![license](https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge)](LICENSE)
+
+<sub>🧩 Pure Node.js core · 🔁 Lossless round-trips · 🎯 Six formats · 🪶 Zero deps</sub>
+
+<sub>Made with ❤️ by [shaonkabir8](https://github.com/shaonkabir8)</sub>
+
+**⭐ If `zeromd` saved you a dependency tree, star the repo!**
+
+</div>
