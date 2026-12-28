@@ -1,0 +1,2664 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>zeromd — One AST. Five formats. Both directions.</title>
+  <meta name="description" content="Zero-dependency bidirectional Markdown converter. Parse Markdown into one canonical AST, then serialize to JSON, CSV, HTML, YAML, or JavaScript — and back again. No build step. 3 KB browser renderer included.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fafafa">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="zeromd">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://zeromd.js.org/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="zeromd">
+  <meta property="og:title" content="zeromd — One AST. Five formats. Both directions.">
+  <meta property="og:description" content="Zero-dependency bidirectional Markdown converter. MD ↔ JSON / CSV / HTML / YML / JS. No build step.">
+  <meta property="og:url" content="https://zeromd.js.org/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="zeromd — One AST. Five formats. Both directions.">
+  <meta name="twitter:description" content="Zero-dependency bidirectional Markdown converter. MD ↔ JSON / CSV / HTML / YML / JS. No build step.">
+
+  <link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "zeromd",
+    "softwareVersion": "1.0.0",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Node.js 18+",
+    "description": "Zero-dependency bidirectional Markdown converter. Parse Markdown into one canonical AST, then serialize to JSON, CSV, HTML, YAML, or JavaScript — and back again.",
+    "license": "https://opensource.org/licenses/MIT",
+    "codeRepository": "https://github.com/shaonkabir8/zeromd",
+    "url": "https://zeromd.js.org/",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "keywords": "markdown, markdown-converter, markdown-parser, ast, json, csv, html, yaml, javascript, zero-dependency"
+  }
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var key = 'zeromd-theme';
+        var stored = localStorage.getItem(key);
+        var dark = stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        document.documentElement.classList.add('js');
+      } catch (e) {
+        document.documentElement.classList.add('js');
+      }
+    })();
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #fafafa;
+      --bg-elev: #ffffff;
+      --fg: #0a0a0a;
+      --fg-muted: #525252;
+      --fg-subtle: #a3a3a3;
+      --border: #e5e5e5;
+      --border-strong: #d4d4d4;
+      --muted: #f3f3f5;
+      --code-bg: #f7f7f8;
+      --accent: #7c5cff;
+      --accent-soft: rgba(124, 92, 255, .1);
+      --accent-strong: #6847ff;
+      --accent-fg: #131313;
+      --accent-contrast: #ffffff;
+      --brand-a: #7c5cff;
+      --brand-b: #ec4899;
+      --green: #16a34a;
+      --blue: #2563eb;
+      --pink: #ec4899;
+      --danger: #dc2626;
+      --font: "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --header-h: 56px;
+      --rail-w: 232px;
+      --container: 1180px;
+      --transition: 160ms cubic-bezier(.2, .7, .2, 1);
+      --spring: 520ms cubic-bezier(.16, 1, .3, 1);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, .04);
+      --shadow-lg: 0 1px 2px rgba(0, 0, 0, .04), 0 16px 40px -20px rgba(124, 92, 255, .28);
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #08080c;
+      --bg-elev: #0f0f15;
+      --fg: #f5f5f7;
+      --fg-muted: #a1a1aa;
+      --fg-subtle: #71717a;
+      --border: #1e1e26;
+      --border-strong: #2e2e38;
+      --muted: #15151c;
+      --code-bg: #0c0c12;
+      --accent: #8b74ff;
+      --accent-soft: rgba(139, 116, 255, .14);
+      --accent-strong: #a48fff;
+      --accent-fg: #fafafa;
+      --accent-contrast: #131313;
+      --brand-a: #8b74ff;
+      --brand-b: #f472b6;
+      --green: #4ade80;
+      --blue: #60a5fa;
+      --pink: #f472b6;
+      --danger: #f87171;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, .4);
+      --shadow-lg: 0 1px 2px rgba(0, 0, 0, .4), 0 24px 60px -20px rgba(139, 116, 255, .4);
+    }
+
+    * { box-sizing: border-box; }
+
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: color-mix(in oklab, var(--accent) 42%, var(--border)) transparent;
+    }
+
+    *::-webkit-scrollbar { width: 12px; height: 12px; }
+    *::-webkit-scrollbar-track { background: transparent; }
+
+    *::-webkit-scrollbar-thumb {
+      background: color-mix(in oklab, var(--accent) 42%, var(--border));
+      border-radius: 999px;
+      border: 3px solid var(--bg);
+      background-clip: padding-box;
+    }
+
+    *::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+      background-clip: padding-box;
+      border: 3px solid var(--bg);
+    }
+
+    *::-webkit-scrollbar-corner { background: transparent; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-h) + 24px);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection { background: color-mix(in oklab, var(--accent) 28%, transparent); }
+
+    a { color: inherit; text-decoration: none; }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+
+    code, pre, kbd { font-family: var(--mono); font-size: .875em; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip {
+      position: fixed;
+      top: 8px;
+      left: 8px;
+      z-index: 1000;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: var(--fg);
+      color: var(--bg);
+      font-size: 13px;
+      font-weight: 600;
+      transform: translateY(-200%);
+      transition: transform var(--transition);
+    }
+
+    .skip:focus { transform: translateY(0); }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+
+    /* ── Header ───────────────────────────────────────────────────────── */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      height: var(--header-h);
+      background: var(--bg);
+      background: color-mix(in oklab, var(--bg) 88%, transparent);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: saturate(180%) blur(12px);
+      -webkit-backdrop-filter: saturate(180%) blur(12px);
+    }
+
+    .nav-shell {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--brand-a), var(--brand-b));
+      color: #fff;
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px -4px rgba(124, 92, 255, .6);
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      margin-left: 8px;
+    }
+
+    .desktop-nav a {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--fg);
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .desktop-nav a:hover { background: var(--muted); }
+
+    .nav-actions {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .star-badge,
+    .npm-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--fg);
+      transition: background var(--transition);
+    }
+
+    .star-badge:hover,
+    .npm-link:hover { background: var(--muted); }
+
+    .star-badge svg,
+    .npm-link svg { width: 16px; height: 16px; }
+
+    .theme-toggle,
+    .mobile-menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      transition: background var(--transition);
+    }
+
+    .theme-toggle:hover,
+    .mobile-menu-toggle:hover { background: var(--muted); }
+
+    .theme-toggle svg { width: 16px; height: 16px; color: var(--fg); }
+
+    html[data-theme="light"] .theme-toggle .sun-icon { display: none; }
+    html[data-theme="dark"] .theme-toggle .moon-icon { display: none; }
+
+    .mobile-menu-toggle { display: none; }
+    .mobile-menu-toggle svg { width: 18px; height: 18px; color: var(--fg); }
+
+    .mobile-nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      z-index: 61;
+      padding: 8px 24px 16px;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 16px 32px -20px rgba(0, 0, 0, .35);
+    }
+
+    .mobile-nav.open {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .mobile-nav a {
+      padding: 10px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 500;
+      transition: background var(--transition);
+    }
+
+    .mobile-nav a:hover { background: var(--muted); }
+
+    /* ── Hero ─────────────────────────────────────────────────────────── */
+
+    .hero {
+      position: relative;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding: 88px 24px 52px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      background: radial-gradient(900px 480px at 50% -20%, var(--accent-soft), transparent 65%);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--fg-muted);
+    }
+
+    .eyebrow .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--brand-a), var(--brand-b));
+    }
+
+    .hero-title {
+      margin: 0;
+      max-width: 18ch;
+      font-size: clamp(42px, 7vw, 74px);
+      font-weight: 700;
+      line-height: 1.03;
+      letter-spacing: -0.045em;
+      text-wrap: balance;
+    }
+
+    .hero-lede {
+      margin: 0;
+      max-width: 62ch;
+      font-size: clamp(16px, 1.3vw, 19px);
+      line-height: 1.65;
+      color: var(--fg-muted);
+      text-wrap: pretty;
+    }
+
+    .hero-lede strong { color: var(--fg); font-weight: 600; }
+
+    .hero-lede code {
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      color: var(--fg);
+      font-size: .85em;
+    }
+
+    /* ── Terminal ─────────────────────────────────────────────────────── */
+
+    .terminal {
+      width: 100%;
+      max-width: 42rem;
+      margin-top: 4px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-elev);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      text-align: left;
+    }
+
+    .terminal-chrome {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--muted);
+    }
+
+    .terminal-dots {
+      display: inline-flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .terminal-dots span {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      background: #ff5f57;
+    }
+
+    .terminal-dots span:nth-child(2) { background: #febc2e; }
+    .terminal-dots span:nth-child(3) { background: #28c840; }
+
+    .pkg-tabs {
+      display: flex;
+      gap: 2px;
+      overflow-x: auto;
+      min-width: 0;
+      scrollbar-width: none;
+    }
+
+    .pkg-tabs::-webkit-scrollbar { display: none; }
+
+    .pkg-tab {
+      height: 26px;
+      padding: 0 9px;
+      border-radius: 6px;
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      color: var(--fg-muted);
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .pkg-tab:hover {
+      background: color-mix(in oklab, var(--border) 60%, transparent);
+      color: var(--fg);
+    }
+
+    .pkg-tab[aria-pressed="true"] {
+      background: var(--bg-elev);
+      color: var(--accent);
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .terminal-actions {
+      margin-left: auto;
+      display: flex;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      color: var(--fg-muted);
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .icon-btn:hover { background: var(--muted); color: var(--fg); }
+    .icon-btn svg { width: 18px; height: 18px; }
+
+    .terminal-actions .icon-btn { width: 28px; height: 28px; }
+    .terminal-actions .icon-btn svg { width: 16px; height: 16px; }
+
+    .copy-terminal .check-icon { display: none; color: var(--green); }
+    .copy-terminal.copied .copy-icon { display: none; }
+    .copy-terminal.copied .check-icon { display: block; }
+
+    .terminal-body {
+      padding: 16px;
+      min-height: 58px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--fg);
+    }
+
+    .prompt {
+      display: inline-flex;
+      gap: 8px;
+      flex-shrink: 0;
+      user-select: none;
+      font-weight: 500;
+    }
+
+    .prompt .arrow { color: var(--green); font-weight: 700; }
+    .prompt .path { color: var(--blue); }
+    .prompt[hidden] { display: none; }
+
+    .terminal-command {
+      white-space: pre-wrap;
+      word-break: break-all;
+      color: var(--fg);
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 4px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 38px;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 500;
+      transition: background var(--transition), opacity var(--transition), border-color var(--transition);
+    }
+
+    .button-primary {
+      background: var(--accent-fg);
+      color: var(--accent-contrast);
+    }
+
+    .button-primary:hover { opacity: .88; }
+
+    .button-secondary {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .button-secondary:hover { background: var(--muted); }
+
+    .hero-note {
+      margin: 0;
+      font-size: 13px;
+      color: var(--fg-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hero-note-link {
+      color: var(--accent);
+      font-weight: 500;
+      transition: opacity var(--transition);
+    }
+
+    .hero-note-link:hover { opacity: .75; }
+
+    /* ── Hero entrance animations ─────────────────────────────────────── */
+
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes heroScaleIn {
+      from { opacity: 0; transform: scale(.96); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50%      { background-position: 100% 50%; }
+    }
+
+    @keyframes cursorBlink {
+      0%, 50%      { opacity: 1; }
+      51%, 100%    { opacity: 0; }
+    }
+
+    @keyframes btnPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(124, 92, 255, .45); }
+      50%      { box-shadow: 0 0 0 12px rgba(124, 92, 255, 0); }
+    }
+
+    .js .hero .eyebrow      { animation: heroFadeUp 600ms var(--spring) both; animation-delay: 60ms; }
+    .js .hero .hero-title   { animation: heroFadeUp 700ms var(--spring) both; animation-delay: 180ms; }
+    .js .hero .hero-lede    { animation: heroFadeUp 700ms var(--spring) both; animation-delay: 320ms; }
+    .js .hero .terminal     { animation: heroScaleIn 700ms var(--spring) both; animation-delay: 460ms; }
+    .js .hero .hero-cta     { animation: heroFadeUp 700ms var(--spring) both; animation-delay: 620ms; }
+    .js .hero .hero-note    { animation: heroFadeUp 700ms var(--spring) both; animation-delay: 760ms; }
+    .js .hero .trust-strip  { animation: heroFadeUp 700ms var(--spring) both; animation-delay: 900ms; }
+
+    .hero-title .accent-text {
+      background: linear-gradient(135deg, var(--brand-a), var(--brand-b), var(--brand-a));
+      background-size: 200% 200%;
+      animation: gradientShift 5s ease infinite;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .terminal-command::after {
+      content: "▍";
+      margin-left: 3px;
+      color: var(--accent);
+      animation: cursorBlink 1.1s step-end infinite;
+    }
+
+    /* ── Hero CTA ─────────────────────────────────────────────────────── */
+
+    .hero-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .button-lg {
+      height: 46px;
+      padding: 0 22px;
+      font-size: 15px;
+      font-weight: 600;
+      border-radius: 10px;
+      gap: 10px;
+    }
+
+    .button-lg svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .button-primary.button-lg {
+      animation: btnPulse 2.6s ease-in-out infinite;
+    }
+
+    .button-primary.button-lg:hover {
+      opacity: .9;
+      transform: translateY(-1px);
+      transition: transform var(--transition), opacity var(--transition);
+    }
+
+    /* ── Trust strip ──────────────────────────────────────────────────── */
+
+    .trust-strip {
+      list-style: none;
+      width: calc(100% - 48px);
+      max-width: 980px;
+      margin: 40px auto 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 1px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--border);
+    }
+
+    .trust-strip li {
+      padding: 16px 10px;
+      background: var(--bg-elev);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .trust-strip strong {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--fg);
+    }
+
+    .trust-strip span {
+      font-size: 12px;
+      color: var(--fg-muted);
+    }
+
+    /* ── Layout / rail ────────────────────────────────────────────────── */
+
+    .layout {
+      max-width: var(--container);
+      margin-inline: auto;
+      padding: 48px 24px 96px;
+      display: grid;
+      grid-template-columns: var(--rail-w) minmax(0, 1fr);
+      gap: 56px;
+      border-top: 1px solid var(--border);
+    }
+
+    .rail {
+      position: sticky;
+      top: calc(var(--header-h) + 24px);
+      height: calc(100vh - var(--header-h) - 24px);
+      overflow-y: auto;
+      padding-right: 8px;
+      font-size: 14px;
+    }
+
+    .rail-group { margin-bottom: 24px; }
+
+    .rail-group h2 {
+      margin: 0 0 8px;
+      padding-inline: 12px;
+      font-family: var(--font);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--fg-subtle);
+    }
+
+    .rail-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .rail-list a {
+      display: block;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      color: var(--fg-muted);
+      font-size: 14px;
+      border-left: 2px solid transparent;
+      transition: color var(--transition), background var(--transition), border-color var(--transition);
+    }
+
+    .rail-list a:hover { color: var(--fg); background: var(--muted); }
+
+    .rail-list a.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-left-color: var(--accent);
+      font-weight: 500;
+    }
+
+    .content { min-width: 0; }
+
+    .section {
+      scroll-margin-top: calc(var(--header-h) + 24px);
+      margin-bottom: 72px;
+    }
+
+    .section:last-of-type { margin-bottom: 0; }
+
+    .sec-meta {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      margin-bottom: .75rem;
+      font-family: var(--mono);
+      font-size: .68rem;
+      color: var(--fg-subtle);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .sec-meta::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .section h2 {
+      margin: 0 0 1rem;
+      font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+      line-height: 1.2;
+      letter-spacing: -.025em;
+      font-weight: 650;
+      text-wrap: balance;
+    }
+
+    .section h3 {
+      margin: 32px 0 10px;
+      font-size: 18px;
+      line-height: 1.3;
+      font-weight: 600;
+    }
+
+    .sec-lead {
+      color: var(--fg-muted);
+      font-size: .94rem;
+      margin: 0 0 1.5rem;
+      max-width: 680px;
+    }
+
+    .section p { margin: 0 0 16px; color: var(--fg-muted); }
+    .section p strong { color: var(--fg); font-weight: 600; }
+
+    .section code {
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      font-size: .85em;
+      color: var(--fg);
+    }
+
+    .section ul { margin: 0 0 20px; padding-left: 22px; color: var(--fg-muted); }
+    .section li { margin: 6px 0; }
+    .section li::marker { color: var(--fg-subtle); }
+
+    /* ── Cards / features ─────────────────────────────────────────────── */
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: .7rem;
+    }
+
+    .feature {
+      display: flex;
+      flex-direction: column;
+      gap: .55rem;
+      padding: 1.05rem 1.1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-elev);
+      transition: border-color .14s, background .14s, transform .14s;
+    }
+
+    .feature:hover {
+      border-color: var(--border-strong);
+      background: var(--muted);
+      transform: translateY(-1px);
+    }
+
+    .feature .ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      font-size: 18px;
+    }
+
+    .feature h3 { margin: 0; font-size: 15px; font-weight: 650; }
+
+    .feature p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--fg-muted);
+    }
+
+    .feature p code { font-size: .84em; }
+
+    /* ── Callout ──────────────────────────────────────────────────────── */
+
+    .callout {
+      display: flex;
+      gap: .7rem;
+      padding: .8rem 1rem;
+      margin: 1.1rem 0;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-left: 2px solid var(--accent);
+      border-radius: var(--radius-sm);
+      font-size: .85rem;
+      color: var(--fg-muted);
+    }
+
+    .callout .ic { flex-shrink: 0; font-size: .95rem; }
+    .callout strong { color: var(--fg); }
+    .callout code { font-size: .82em; }
+
+    /* ── Accordion ────────────────────────────────────────────────────── */
+
+    .acc-group {
+      margin-top: 20px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-elev);
+      overflow: hidden;
+    }
+
+    .acc + .acc { border-top: 1px solid var(--border); }
+
+    .acc-summary {
+      list-style: none;
+      width: 100%;
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 22px;
+      color: var(--fg);
+      cursor: pointer;
+      transition: background var(--transition);
+    }
+
+    .acc-summary::-webkit-details-marker { display: none; }
+    .acc-summary:hover { background: var(--muted); }
+    details.acc[open] > .acc-summary { background: var(--muted); }
+
+    .acc-num {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--fg-subtle);
+      min-width: 22px;
+    }
+
+    .acc-title { font-size: 15px; font-weight: 600; letter-spacing: -.005em; }
+
+    .acc-desc { font-size: 13px; color: var(--fg-muted); margin-left: 4px; }
+
+    .acc-chevron {
+      margin-left: auto;
+      flex-shrink: 0;
+      width: 16px;
+      height: 16px;
+      color: var(--fg-muted);
+      transition: transform 240ms cubic-bezier(.2, .7, .2, 1), color var(--transition);
+    }
+
+    details.acc[open] .acc-chevron { transform: rotate(180deg); color: var(--accent); }
+
+    .acc-body { padding: 0 22px 22px; }
+
+    /* ── Code windows ─────────────────────────────────────────────────── */
+
+    .code-window {
+      margin: 18px 0 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: #0d0d12;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .code-chrome {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, .07);
+      background: rgba(255, 255, 255, .02);
+    }
+
+    .code-dots { display: inline-flex; gap: 7px; flex-shrink: 0; }
+
+    .code-dots span {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      background: #ff5f57;
+    }
+
+    .code-dots span:nth-child(2) { background: #febc2e; }
+    .code-dots span:nth-child(3) { background: #28c840; }
+
+    .code-name {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: #71717a;
+      letter-spacing: .02em;
+    }
+
+    .code-copy {
+      margin-left: auto;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      color: #71717a;
+      transition: background 160ms ease, color 160ms ease;
+    }
+
+    .code-copy:hover { background: rgba(255, 255, 255, .08); color: #e4e4e7; }
+    .code-copy svg { width: 14px; height: 14px; }
+    .code-copy .check-icon { display: none; color: #4ade80; }
+    .code-copy.copied .copy-icon { display: none; }
+    .code-copy.copied .check-icon { display: block; }
+
+    .code-body {
+      margin: 0;
+      padding: 20px 22px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.75;
+      color: #e4e4e7;
+      background: transparent;
+    }
+
+    .code-body code { font-family: inherit; font-size: inherit; }
+
+    .tok-kw { color: #c792ea; }
+    .tok-str { color: #c3e88d; }
+    .tok-fn { color: #82aaff; }
+    .tok-num { color: #f78c6c; }
+    .tok-op { color: #89ddff; }
+    .tok-com { color: #546e7a; font-style: italic; }
+    .tok-punc { color: #a6accd; }
+
+    /* ── Tables / badges ──────────────────────────────────────────────── */
+
+    .table-wrap {
+      margin: 18px 0 24px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      background: var(--bg-elev);
+    }
+
+    .table-wrap table {
+      width: 100%;
+      min-width: 660px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .table-wrap thead { background: var(--muted); }
+
+    .table-wrap th {
+      text-align: left;
+      padding: 10px 14px;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--fg);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .table-wrap td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--fg-muted);
+      vertical-align: top;
+    }
+
+    .table-wrap tbody tr:last-child td { border-bottom: 0; }
+    .table-wrap tbody tr:hover td { background: color-mix(in oklab, var(--muted) 60%, transparent); }
+    .table-wrap td:first-child { font-family: var(--mono); font-size: 13px; color: var(--fg); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.5;
+      white-space: nowrap;
+    }
+
+    .badge.ok {
+      color: var(--green);
+      border-color: color-mix(in oklab, var(--green) 32%, var(--border));
+      background: color-mix(in oklab, var(--green) 8%, transparent);
+    }
+
+    .badge.warn {
+      color: #b45309;
+      border-color: color-mix(in oklab, #f59e0b 35%, var(--border));
+      background: color-mix(in oklab, #f59e0b 10%, transparent);
+    }
+
+    html[data-theme="dark"] .badge.warn { color: #fbbf24; }
+
+    .yes { color: var(--green); font-weight: 600; }
+    .warn-text { color: #b45309; font-weight: 600; }
+    html[data-theme="dark"] .warn-text { color: #fbbf24; }
+
+    /* ── Architecture diagrams ────────────────────────────────────────── */
+
+    .diagram {
+      position: relative;
+      margin: 22px 0 10px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(120% 90% at 0% 0%, rgba(124, 92, 255, .16), transparent 55%),
+        radial-gradient(120% 90% at 100% 100%, rgba(236, 72, 153, .12), transparent 55%),
+        #0a0a10;
+      overflow: hidden;
+    }
+
+    html[data-theme="dark"] .diagram {
+      border-color: rgba(255, 255, 255, .08);
+      background:
+        radial-gradient(120% 90% at 0% 0%, rgba(139, 116, 255, .22), transparent 55%),
+        radial-gradient(120% 90% at 100% 100%, rgba(244, 114, 182, .16), transparent 55%),
+        #0a0a10;
+    }
+
+    .diagram svg { display: block; width: 100%; height: auto; }
+
+    .diagram-caption { margin: 12px 2px 0; font-size: 12.5px; color: var(--fg-subtle); }
+
+    .flow-node {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    /* Hidden until the diagram scrolls into view (only when JS runs) */
+    .js .diagram .flow-node {
+      opacity: 0;
+      transform: translateY(12px) scale(.96);
+      transition:
+        opacity 720ms cubic-bezier(.22, 1, .36, 1),
+        transform 720ms cubic-bezier(.22, 1, .36, 1);
+      transition-delay: var(--d, 0s);
+      will-change: opacity, transform;
+    }
+
+    .js .diagram.is-in .flow-node {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .js .diagram .flow-link {
+      opacity: 0;
+      transition: opacity 900ms ease 380ms;
+    }
+
+    .js .diagram.is-in .flow-link { opacity: 1; }
+
+    .flow-node .node-ring {
+      fill: none;
+      opacity: 0;
+      stroke-width: 1.5;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .diagram.is-in .flow-node .node-ring {
+      animation: ringPulse 3.4s ease-out infinite;
+      animation-delay: calc(var(--d, 0s) + 900ms);
+    }
+
+    .flow-link {
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-dasharray: 6 7;
+    }
+
+    .diagram.is-in .flow-link {
+      animation: dash 1.8s linear infinite;
+    }
+
+    .link-blue { stroke: #60a5fa; }
+    .link-pink { stroke: #ec4899; }
+    .link-purple { stroke: #8b5cf6; }
+
+    .node-kicker {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .12em;
+    }
+
+    .node-label {
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .node-sub {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 9.5px;
+      fill: #94a3b8;
+    }
+
+    .flow-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 9px;
+      font-weight: 600;
+    }
+
+    .hub-title {
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      fill: #fdf2f8;
+    }
+
+    .hub-sub {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      fill: #f9a8d4;
+    }
+
+    @keyframes ringPulse {
+      0%   { opacity: .75; transform: scale(1); }
+      70%  { opacity: 0; transform: scale(1.07); }
+      100% { opacity: 0; transform: scale(1.07); }
+    }
+
+    @keyframes dash { to { stroke-dashoffset: -26; } }
+
+    /* ── Principles ───────────────────────────────────────────────────── */
+
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: .7rem;
+      margin-top: 22px;
+    }
+
+    .principle {
+      padding: .9rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-elev);
+    }
+
+    .principle .num {
+      display: inline-block;
+      margin-bottom: .35rem;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--fg-subtle);
+    }
+
+    .principle h3 { margin: 0 0 .25rem; font-size: 14px; font-weight: 650; }
+
+    .principle p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--fg-muted);
+    }
+
+    /* ── FAQ ──────────────────────────────────────────────────────────── */
+
+    .faq-group {
+      margin-top: 20px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-elev);
+      overflow: hidden;
+    }
+
+    .faq-item + .faq-item { border-top: 1px solid var(--border); }
+
+    .faq-q {
+      list-style: none;
+      width: 100%;
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 22px;
+      text-align: left;
+      font-family: var(--font);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--fg);
+      cursor: pointer;
+      transition: background var(--transition);
+    }
+
+    .faq-q::-webkit-details-marker { display: none; }
+    .faq-q:hover { background: var(--muted); }
+
+    .faq-q svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: var(--fg-muted);
+      transition: transform var(--transition), color var(--transition);
+    }
+
+    .faq-item[open] .faq-q svg { transform: rotate(45deg); color: var(--accent); }
+
+    .faq-a {
+      padding: 0 22px 22px;
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--fg-muted);
+    }
+
+    .faq-a p { margin: 0 0 10px; }
+    .faq-a p:last-child { margin-bottom: 0; }
+    .faq-a strong { color: var(--fg); }
+
+    .faq-a code {
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--code-bg);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    /* ── Popular packages carousel ────────────────────────────────────── */
+
+    .carousel { position: relative; margin-top: 8px; }
+
+    .carousel-track {
+      --gap: 16px;
+      --visible: 3;
+      display: flex;
+      gap: var(--gap);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 4px 2px 10px;
+      margin: 0 -2px;
+    }
+
+    .carousel-track::-webkit-scrollbar { display: none; }
+
+    .pkg-card {
+      --c: var(--accent);
+      --mx: 50%;
+      --my: 0%;
+      flex: 0 0 calc((100% - var(--gap) * (var(--visible) - 1)) / var(--visible));
+      scroll-snap-align: start;
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding: 24px;
+      border-radius: 24px;
+      border: 1px solid color-mix(in oklab, var(--c) 20%, var(--border));
+      background:
+        linear-gradient(180deg, color-mix(in oklab, var(--c) 7%, var(--bg-elev)) 0%, var(--bg-elev) 55%);
+      overflow: hidden;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 12px 32px -24px color-mix(in oklab, var(--c) 50%, transparent);
+      transition:
+        transform 520ms cubic-bezier(.22, 1, .36, 1),
+        border-color 320ms ease,
+        box-shadow 520ms cubic-bezier(.22, 1, .36, 1);
+    }
+
+    /* Pointer-following spotlight */
+    .pkg-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: radial-gradient(260px circle at var(--mx) var(--my), color-mix(in oklab, var(--c) 22%, transparent), transparent 70%);
+      opacity: 0;
+      transition: opacity 400ms ease;
+      pointer-events: none;
+    }
+
+    .pkg-card:hover {
+      transform: translateY(-6px);
+      border-color: color-mix(in oklab, var(--c) 55%, var(--border));
+      box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 32px 64px -32px color-mix(in oklab, var(--c) 70%, transparent);
+    }
+
+    .pkg-card:hover::before { opacity: 1; }
+
+    .pkg-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .pkg-mark {
+      display: inline-grid;
+      place-items: center;
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      font-size: 28px;
+      background: color-mix(in oklab, var(--c) 14%, var(--bg));
+      box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--c) 28%, transparent), 0 10px 24px -14px var(--c);
+      transition: transform 600ms cubic-bezier(.16, 1, .3, 1);
+    }
+
+    .pkg-card:hover .pkg-mark { transform: scale(1.08) rotate(-5deg); }
+
+    .pkg-index {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      color: var(--fg-subtle);
+    }
+
+    .pkg-body { min-width: 0; }
+
+    .pkg-name {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 650;
+      letter-spacing: -.015em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pkg-tag {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 10px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: .01em;
+      color: var(--c);
+      background: color-mix(in oklab, var(--c) 13%, transparent);
+    }
+
+    .pkg-desc {
+      margin: 14px 0 0;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--fg-muted);
+    }
+
+    .pkg-actions {
+      margin-top: auto;
+      display: flex;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+
+    .pkg-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 300ms cubic-bezier(.16, 1, .3, 1), background 220ms ease, color 220ms ease, border-color 220ms ease;
+    }
+
+    .pkg-btn:active { transform: scale(.97); }
+
+    .pkg-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+    .pkg-arrow { transition: transform 400ms cubic-bezier(.16, 1, .3, 1); }
+    .pkg-btn-primary:hover .pkg-arrow { transform: translateX(3px); }
+
+    .pkg-btn-primary {
+      background: var(--fg);
+      color: var(--bg);
+    }
+
+    .pkg-btn-primary:hover { transform: translateY(-1px); }
+
+    .pkg-btn-ghost {
+      border: 1px solid var(--border-strong);
+      color: var(--fg);
+    }
+
+    .pkg-btn-ghost:hover {
+      background: var(--muted);
+      transform: translateY(-1px);
+    }
+
+    .pkg-card:focus-within { border-color: var(--c); }
+
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .carousel-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--fg);
+      transition: background 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+    }
+
+    .carousel-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-contrast);
+      transform: scale(1.06);
+    }
+
+    .carousel-btn:active { transform: scale(.96); }
+    .carousel-btn svg { width: 14px; height: 14px; }
+
+    .carousel-dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .carousel-dots .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      padding: 0;
+      border: 0;
+      cursor: pointer;
+      transition: background 220ms ease, width 260ms cubic-bezier(.16, 1, .3, 1);
+    }
+
+    .carousel-dots .dot:hover { background: var(--fg-muted); }
+
+    .carousel-dots .dot.active {
+      width: 18px;
+      background: var(--accent);
+    }
+
+    .packages-more {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    @media (max-width: 980px) {
+      .carousel-track { --visible: 2; }
+    }
+
+    @media (max-width: 640px) {
+      .carousel-track { --visible: 1; --gap: 12px; }
+    }
+
+    /* ── CTA ──────────────────────────────────────────────────────────── */
+
+    .cta {
+      position: relative;
+      padding: clamp(32px, 5vw, 56px) 24px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(90% 120% at 0% 0%, var(--accent-soft), transparent 55%),
+        radial-gradient(90% 120% at 100% 100%, color-mix(in oklab, var(--pink) 10%, transparent), transparent 55%),
+        var(--bg-elev);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .cta h2 {
+      margin-inline: auto;
+      max-width: 18ch;
+      font-size: clamp(1.7rem, 4vw, 2.6rem);
+      line-height: 1.1;
+      letter-spacing: -.04em;
+    }
+
+    .cta p { margin-inline: auto; max-width: 56ch; }
+
+    .cta-command {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 100%;
+      margin-top: 8px;
+      padding: 8px 10px 8px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      box-shadow: var(--shadow-sm);
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--fg);
+    }
+
+    .cta-command span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .cta-command .copy-terminal { width: 28px; height: 28px; flex-shrink: 0; }
+
+    /* ── Footer ───────────────────────────────────────────────────────── */
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-elev);
+    }
+
+    .footer-main {
+      padding: 48px 24px 32px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 32px;
+      max-width: var(--container);
+      margin-inline: auto;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 30ch;
+    }
+
+    .footer-brand .brand { font-size: 16px; }
+
+    .footer-brand p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--fg-muted);
+    }
+
+    .footer-col h3 {
+      margin: 0 0 12px;
+      font-size: 11px;
+      font-weight: 650;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--fg-subtle);
+    }
+
+    .footer-col ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .footer-col a {
+      font-size: 13px;
+      color: var(--fg-muted);
+      transition: color var(--transition);
+    }
+
+    .footer-col a:hover { color: var(--accent); }
+
+    .footer-bottom {
+      max-width: var(--container);
+      margin-inline: auto;
+      padding: 18px 24px 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--fg-subtle);
+    }
+
+    .footer-bottom a { color: var(--fg-muted); }
+    .footer-bottom a:hover { color: var(--accent); }
+
+    /* ── Responsive ───────────────────────────────────────────────────── */
+
+    @media (max-width: 980px) {
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding-top: 40px;
+      }
+
+      .rail { display: none; }
+    }
+
+    @media (max-width: 860px) {
+      .desktop-nav { display: none; }
+      .mobile-menu-toggle { display: inline-flex; }
+      .footer-main { grid-template-columns: 1.3fr 1fr 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .hero { padding: 64px 20px 40px; }
+      .trust-strip { grid-template-columns: repeat(3, 1fr); width: calc(100% - 40px); }
+      .feature-grid { grid-template-columns: 1fr; }
+      .principles { grid-template-columns: 1fr; }
+      .acc-desc { display: none; }
+      .footer-main { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: 1 / -1; max-width: 38ch; }
+      .section { margin-bottom: 56px; }
+    }
+
+    @media (max-width: 520px) {
+      .container { padding-inline: 18px; }
+      .hero { padding-inline: 16px; }
+      .hide-sm { display: none; }
+      .trust-strip { grid-template-columns: repeat(2, 1fr); width: calc(100% - 32px); }
+      .footer-main { grid-template-columns: 1fr; gap: 28px; padding-inline: 18px; }
+      .footer-bottom { padding-inline: 18px; }
+      .terminal-body { padding: 14px; font-size: 12.5px; }
+      .acc-summary { padding: 14px 16px; }
+      .acc-body { padding: 0 16px 18px; }
+      .faq-q { padding: 15px 16px; }
+      .faq-a { padding: 0 16px 18px; }
+      .code-body { padding: 16px; font-size: 12px; }
+      .diagram { padding: 12px; }
+      .button-lg {
+        height: 44px;
+        padding: 0 18px;
+        font-size: 14px;
+        flex: 1 1 100%;
+        justify-content: center;
+      }
+      .hero-cta { flex-direction: column; align-items: stretch; }
+      .pkg-card { padding: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+
+      .flow-node,
+      .flow-node .node-ring {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+      }
+
+      .carousel-track { scroll-behavior: auto; }
+    }
+  
+    /* ── Logo assets ──────────────────────────────────────────────────── */
+
+    .brand-ascii {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 6px;
+      line-height: 1.05;
+      color: var(--accent);
+      white-space: pre;
+      flex-shrink: 0;
+    }
+
+  
+    /* ── Sticky header: hides on scroll down, returns on scroll up ────── */
+    .site-header {
+      transition: transform 380ms cubic-bezier(.22, 1, .36, 1), background 240ms ease;
+    }
+    .site-header.is-hidden { transform: translateY(-100%); }
+
+    /* ── Section navigation (↑ / ↓) ───────────────────────────────────── */
+    .section-nav {
+      position: fixed;
+      right: max(20px, env(safe-area-inset-right));
+      bottom: max(20px, env(safe-area-inset-bottom));
+      z-index: 70;
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: color-mix(in oklab, var(--bg-elev) 92%, transparent);
+      color: var(--fg);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-lg);
+      backdrop-filter: saturate(180%) blur(12px);
+      -webkit-backdrop-filter: saturate(180%) blur(12px);
+      opacity: 0;
+      transform: translateY(12px) scale(.92);
+      pointer-events: none;
+      transition: opacity 320ms ease, transform 420ms cubic-bezier(.22, 1, .36, 1), background 200ms ease, color 200ms ease;
+    }
+    .section-nav.is-visible { opacity: 1; transform: none; pointer-events: auto; }
+    .section-nav:hover { background: var(--accent); color: var(--accent-contrast); border-color: var(--accent); }
+    .section-nav:active { transform: scale(.94); }
+    .section-nav svg {
+      width: 18px; height: 18px;
+      transition: transform 480ms cubic-bezier(.22, 1, .36, 1);
+    }
+    .section-nav[data-dir="up"] svg { transform: rotate(180deg); }
+
+    /* ── FAQ assistant ────────────────────────────────────────────────── */
+    .chat-launch {
+      position: fixed;
+      left: max(20px, env(safe-area-inset-left));
+      bottom: max(20px, env(safe-area-inset-bottom));
+      z-index: 70;
+      height: 46px;
+      padding: 0 16px 0 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      background: var(--fg);
+      color: var(--bg);
+      box-shadow: 0 16px 36px -16px color-mix(in oklab, var(--accent) 80%, transparent);
+      transition: transform 300ms cubic-bezier(.22, 1, .36, 1), box-shadow 300ms ease;
+    }
+    .chat-launch:hover { transform: translateY(-2px); }
+    .chat-launch:active { transform: scale(.96); }
+    .chat-launch .chat-dot {
+      width: 26px; height: 26px; border-radius: 999px;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--brand-a), var(--brand-b));
+      color: #fff;
+    }
+    .chat-launch .chat-dot svg { width: 14px; height: 14px; }
+    .chat-launch.is-open { opacity: 0; pointer-events: none; transform: scale(.9); }
+
+    .chat-panel {
+      position: fixed;
+      left: max(20px, env(safe-area-inset-left));
+      bottom: max(20px, env(safe-area-inset-bottom));
+      z-index: 80;
+      width: min(380px, calc(100vw - 40px));
+      height: min(560px, calc(100dvh - 120px));
+      display: flex;
+      flex-direction: column;
+      border-radius: 22px;
+      background: color-mix(in oklab, var(--bg-elev) 94%, transparent);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-lg), 0 40px 80px -40px rgba(0, 0, 0, .45);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(24px) scale(.96);
+      transform-origin: bottom left;
+      transition: opacity 360ms ease, transform 480ms cubic-bezier(.22, 1, .36, 1), visibility 0s linear 480ms;
+    }
+    .chat-panel.is-open {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      transition: opacity 360ms ease, transform 480ms cubic-bezier(.22, 1, .36, 1), visibility 0s;
+    }
+
+    .chat-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 14px 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .chat-avatar {
+      width: 32px; height: 32px; border-radius: 10px;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--brand-a), var(--brand-b));
+      color: #fff;
+      font-family: var(--mono); font-size: 13px; font-weight: 700;
+    }
+    .chat-title { margin: 0; font-size: 14px; font-weight: 650; }
+    .chat-sub { margin: 0; font-size: 11.5px; color: var(--fg-subtle); }
+    .chat-close {
+      margin-left: auto;
+      width: 30px; height: 30px; border-radius: 999px;
+      display: grid; place-items: center;
+      color: var(--fg-muted);
+      transition: background 160ms ease, color 160ms ease;
+    }
+    .chat-close:hover { background: var(--muted); color: var(--fg); }
+    .chat-close svg { width: 16px; height: 16px; }
+
+    .chat-log {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      scrollbar-width: thin;
+    }
+    .msg {
+      max-width: 85%;
+      padding: 10px 14px;
+      border-radius: 18px;
+      font-size: 14px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      animation: msgIn 380ms cubic-bezier(.22, 1, .36, 1) both;
+    }
+    .msg.bot {
+      align-self: flex-start;
+      background: var(--muted);
+      color: var(--fg);
+      border-bottom-left-radius: 6px;
+    }
+    .msg.user {
+      align-self: flex-end;
+      background: var(--fg);
+      color: var(--bg);
+      border-bottom-right-radius: 6px;
+    }
+    .msg.typing { display: inline-flex; gap: 4px; align-items: center; padding: 12px 14px; }
+    .msg.typing span {
+      width: 6px; height: 6px; border-radius: 999px; background: var(--fg-subtle);
+      animation: typingDot 1s ease-in-out infinite;
+    }
+    .msg.typing span:nth-child(2) { animation-delay: .15s; }
+    .msg.typing span:nth-child(3) { animation-delay: .3s; }
+
+    @keyframes msgIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes typingDot {
+      0%, 60%, 100% { opacity: .25; transform: translateY(0); }
+      30% { opacity: 1; transform: translateY(-3px); }
+    }
+
+    .chat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 0 16px 12px;
+      max-height: 118px;
+      overflow-y: auto;
+    }
+    .chat-chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--fg);
+      text-align: left;
+      transition: background 180ms ease, border-color 180ms ease, transform 200ms ease;
+    }
+    .chat-chip:hover { background: var(--accent-soft); border-color: var(--accent); transform: translateY(-1px); }
+
+    .chat-form {
+      display: flex;
+      gap: 8px;
+      padding: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .chat-input {
+      flex: 1;
+      min-width: 0;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--fg);
+      font: inherit;
+      font-size: 14px;
+    }
+    .chat-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .chat-send {
+      width: 40px; height: 40px; border-radius: 999px;
+      display: grid; place-items: center;
+      background: var(--fg); color: var(--bg);
+      transition: transform 200ms ease, opacity 200ms ease;
+    }
+    .chat-send:hover { transform: scale(1.06); }
+    .chat-send svg { width: 16px; height: 16px; }
+
+    @media (max-width: 520px) {
+      .chat-panel {
+        left: 12px; right: 12px; width: auto;
+        bottom: max(12px, env(safe-area-inset-bottom));
+        height: min(600px, calc(100dvh - 96px));
+      }
+      .chat-launch { left: 16px; bottom: max(16px, env(safe-area-inset-bottom)); }
+      .section-nav { right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); }
+    }
+
+    .install-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 12px;
+      margin-right: 4px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--fg);
+      color: var(--bg);
+      transition: transform 200ms cubic-bezier(.22, 1, .36, 1), opacity 200ms ease;
+    }
+    .install-btn:hover { transform: translateY(-1px); opacity: .92; }
+    .install-btn:active { transform: scale(.96); }
+    .install-btn[hidden] { display: none; }
+    .install-btn svg { width: 14px; height: 14px; }
+
+    .offline-pill {
+      position: fixed;
+      top: calc(var(--header-h) + 12px);
+      left: 50%;
+      transform: translate(-50%, -12px);
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--fg);
+      background: color-mix(in oklab, var(--bg-elev) 94%, transparent);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-lg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 300ms ease, transform 420ms cubic-bezier(.22, 1, .36, 1);
+    }
+    .offline-pill.is-visible { opacity: 1; transform: translate(-50%, 0); }
+    .offline-pill::before {
+      content: "";
+      width: 8px; height: 8px; border-radius: 999px;
+      background: #f59e0b;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, .2);
+    }
+
+    @media (max-width: 720px) {
+      .install-btn span { display: none; }
+      .install-btn { padding: 0 9px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .site-header, .section-nav, .chat-panel, .msg, .chat-launch { transition-duration: .01ms !important; animation: none !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-shell">
+      <a class="brand" href="#hero" aria-label="zeromd home">
+        <pre class="brand-ascii" aria-hidden="true">                                 _
+ _______ _ __ ___  _ __ ___   __| |
+|_  / _ \ '__/ _ \| '_ ` _ \ / _` |
+ / /  __/ | | (_) | | | | | | (_| |
+/___\___|_|  \___/|_| |_| |_|\__,_|</pre>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="#overview">Overview</a>
+        <a href="#features">Features</a>
+        <a href="#usage">Usage</a>
+        <a href="#formats">Formats</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#faq">FAQ</a>
+        <a href="#packages">Packages</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="install-btn" id="install-btn" type="button" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+          <span>Install app</span>
+        </button>
+        <a class="npm-link hide-sm" href="https://www.npmjs.com/package/zeromd" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M4 7h16v10H4z"/>
+            <path d="M8 7v10M12 7v10M16 7v10"/>
+          </svg>
+          <span>npm</span>
+        </a>
+
+        <a class="star-badge" href="https://github.com/shaonkabir8/zeromd" target="_blank" rel="noopener" aria-label="zeromd on GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.88-1.36-3.88-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/>
+          </svg>
+        </button>
+
+        <button class="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+      <a href="#overview">Overview</a>
+      <a href="#features">Features</a>
+      <a href="#usage">Usage</a>
+      <a href="#formats">Formats</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#faq">FAQ</a>
+      <a href="#packages">Packages</a>
+      <a href="#get-started">Get started</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="hero">
+      <div class="eyebrow">
+        <span class="dot" aria-hidden="true"></span>
+        v1.0.0 · MIT · zero dependencies
+      </div>
+      <h1 class="hero-title">
+        One AST.<br>
+        <span class="accent-text">Every format.</span><br>
+        Both directions.
+      </h1>
+
+      <p class="hero-lede">
+        zeromd parses Markdown into one canonical AST, then serializes it to
+        <strong>JSON, CSV, HTML, YAML, or JavaScript</strong> — and back again.
+        No runtime dependencies. No build step. A <strong>3 KB browser renderer</strong> is included.
+      </p>
+
+      <div class="terminal" aria-label="Install and usage examples">
+        <div class="terminal-chrome">
+          <span class="terminal-dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+
+          <div class="pkg-tabs" aria-label="Example commands">
+            <button class="pkg-tab" type="button" aria-pressed="true"
+              data-cmd="npm install zeromd" data-prompt="~/project">npm</button>
+            <button class="pkg-tab" type="button" aria-pressed="false"
+              data-cmd="mdcz input.md --to html --full --out page.html" data-prompt="~/project">CLI</button>
+            <button class="pkg-tab" type="button" aria-pressed="false"
+              data-cmd="import { convert, parse, toMarkdown } from 'zeromd'" data-prompt="~/project">API</button>
+            <button class="pkg-tab" type="button" aria-pressed="false"
+              data-cmd="&lt;script src=&quot;node_modules/zeromd/src/runtime/md-render.zero.js&quot;&gt;&lt;/script&gt;"
+              data-prompt="">Browser</button>
+          </div>
+
+          <div class="terminal-actions">
+            <button class="icon-btn copy-terminal" type="button" aria-label="Copy command">
+              <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2"/>
+                <path d="M5 15V5a2 2 0 0 1 2-2h10"/>
+              </svg>
+              <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="m5 12 4 4 10-10"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="terminal-body">
+          <span class="prompt" id="terminal-prompt">
+            <span class="arrow" aria-hidden="true">→</span>
+            <span class="path">~/project</span>
+          </span>
+          <span class="terminal-command" id="terminal-command">npm install zeromd</span>
+        </div>
+      </div>
+
+      <div class="hero-cta">
+        <a class="button button-primary button-lg" href="#get-started">
+          <span>Get started</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+          </svg>
+        </a>
+        <a class="button button-secondary button-lg" href="https://github.com/shaonkabir8/zeromd" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.88-1.36-3.88-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/>
+          </svg>
+          <span>Star on GitHub</span>
+        </a>
+      </div>
+
+      <p class="hero-note">
+        <span>Node.js 18+ · ESM · no build step ·</span>
+        <a class="hero-note-link" href="#usage">learn more →</a>
+      </p>
+
+      <ul class="trust-strip" aria-label="Project facts">
+        <li><strong>0</strong><span>runtime deps</span></li>
+        <li><strong>6</strong><span>formats total</span></li>
+        <li><strong>2</strong><span>directions</span></li>
+        <li><strong>3 KB</strong><span>browser renderer</span></li>
+        <li><strong>0</strong><span>build steps</span></li>
+        <li><strong>MIT</strong><span>licensed</span></li>
+      </ul>
+    </section>
+
+    <div class="layout">
+      <aside class="rail" aria-label="On this page">
+        <div class="rail-group">
+          <h2>Start</h2>
+          <ul class="rail-list">
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#features">Features</a></li>
+          </ul>
+        </div>
+
+        <div class="rail-group">
+          <h2>Learn</h2>
+          <ul class="rail-list">
+            <li><a href="#usage">Usage</a></li>
+            <li><a href="#formats">Formats</a></li>
+            <li><a href="#architecture">Architecture</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="rail-group">
+          <h2>Ecosystem</h2>
+          <ul class="rail-list">
+            <li><a href="#packages">Packages</a></li>
+          </ul>
+        </div>
+
+        <div class="rail-group">
+          <h2>Ship</h2>
+          <ul class="rail-list">
+            <li><a href="#get-started">Get started</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <div class="content">
+        <section class="section" id="overview">
+          <p class="sec-meta">01 — Overview</p>
+          <h2>Markdown is the interface. Not the destination.</h2>
+          <p class="sec-lead">
+            Most converters stop at HTML. zeromd treats Markdown as one view of a
+            structured document. Parse once, transform, serialize to whatever the
+            next system actually needs.
+          </p>
+
+          <div class="feature-grid">
+            <article class="feature">
+              <span class="ico" aria-hidden="true">🌳</span>
+              <h3>AST-first</h3>
+              <p>Every input becomes one canonical tree. Every output is produced from that same tree — no format-specific parsing side quests.</p>
+            </article>
+
+            <article class="feature">
+              <span class="ico" aria-hidden="true">🔁</span>
+              <h3>Bidirectional</h3>
+              <p>Each adapter implements both <code>serialize</code> and <code>deserialize</code>. Round-trips are a first-class feature, not an afterthought.</p>
+            </article>
+
+            <article class="feature">
+              <span class="ico" aria-hidden="true">🧷</span>
+              <h3>Lossless where it matters</h3>
+              <p>JSON carries <code>_meta</code>, HTML carries a <code>MD_SOURCE</code> comment, JS carries <code>raw</code>. The original source survives.</p>
+            </article>
+
+            <article class="feature">
+              <span class="ico" aria-hidden="true">⚖️</span>
+              <h3>Honest about loss</h3>
+              <p>CSV is documented as lossy because flat tables cannot represent nested structure. No silent data loss, no fake fidelity.</p>
+            </article>
+          </div>
+
+          <div class="callout">
+            <span class="ic" aria-hidden="true">💡</span>
+            <span>
+              <strong>One rule:</strong> add a format by adding one adapter. The parser,
+              AST, and every other serializer stay untouched.
+            </span>
+          </div>
+        </section>
+
+        <section class="section" id="features">
+          <p class="sec-meta">02 — Features</p>
+          <h2>Everything a converter should be. Nothing it shouldn’t.</h2>
+          <p class="sec-lead">
+            A small surface area with the right primitives: one AST, five target
+            formats, both directions, and zero supply-chain surface.
+          </p>
+
+          <div class="feature-grid">
+            <article class="feature">
+              <span class="ico" aria-hidden="true">🪶</span>
+              <h3>Zero dependencies</h3>
+              <p>Built on Node.js core modules only. No runtime deps, no dev deps, no transitive dependency tree to audit.</p>
+            </article>
+
+            <article class="feature">
+              <span class="ico" aria-hidden="true">🧩</span>
+              <h3>One canonical AST</h3>
+              <p>Parse once, serialize anywhere. Every format shares the same document model, which keeps behaviour predictable.</p>
+            </article>
+
+            <article class="feature">
+              <span class="ico" aria-hidden="true">🧬</span>
+              <h3>Pipeline + Adapter architecture</h3>
+              <p>Parsers, transformers, and serializers are isolated. Adding a format is a new adapter, not a core rewrite.</p>
+            </article>
+
+            <article class="feature">
+              <span class="ico" aria-hidden="true">🌐</span>
+              <h3>3 KB browser renderer</h3>
+              <p>Drop in the runtime and use <code>data-md</code> or <code>data-md-src</code>. No bundler, no framework, no build step.</p>
+            </article>
+
+            <article class="feature">
+              <span class="ico" aria-hidden="true">⌨️</span>
+              <h3>CLI included</h3>
+              <p><code>mdcz</code> converts files and can emit a full HTML page with <code>--full</code>. Try <code>mdcz --demo</code>.</p>
+            </article>
+
+            <article class="feature">
+              <span class="ico" aria-hidden="true">🧑‍💻</span>
+              <h3>JS API</h3>
+              <p><code>convert</code>, <code>parse</code>, and <code>toMarkdown</code> — a tiny surface that is easy to test and easy to reason about.</p>
+            </article>
+
+            <article class="feature">
+              <span class="ico" aria-hidden="true">📦</span>
+              <h3>No build step</h3>
+              <p>Plain ES modules. Import directly from <code>zeromd</code>, or drop the browser runtime into a script tag.</p>
+            </article>
+
+            <article class="feature">
+              <span class="ico" aria-hidden="true">📜</span>
+              <h3>MIT licensed</h3>
+              <p>Use it in commercial and open-source projects. The license is deliberately boring.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="usage">
+          <p class="sec-meta">03 — Usage</p>
+          <h2>Three entry points. One engine.</h2>
+          <p class="sec-lead">
+            Use the ESM API, the CLI, or the browser runtime. All three converge on
+            the same parser and serializer core.
+          </p>
+
+          <div class="acc-group">
+            <details class="acc" open>
+              <summary class="acc-summary">
+                <span class="acc-num">01</span>
+                <span class="acc-title">JS API</span>
+                <span class="acc-desc">parse, convert, serialize</span>
+                <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"/>
+                </svg>
+              </summary>
+
+              <div class="acc-body">
+                <div class="code-window">
+                  <div class="code-chrome">
+                    <span class="code-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                    <span class="code-name">api.mjs</span>
+                    <button class="code-copy" type="button" aria-label="Copy JS API example">
+                      <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <rect x="9" y="9" width="11" height="11" rx="2"/>
+                        <path d="M5 15V5a2 2 0 0 1 2-2h10"/>
+                      </svg>
+                      <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                        <path d="m5 12 4 4 10-10"/>
+                      </svg>
+                    </button>
+                  </div>
+                  <pre class="code-body"><code><span class="tok-kw">import</span> { convert, parse, toMarkdown } <span class="tok-kw">from</span> <span class="tok-str">'zeromd'</span>;
+
+<span class="tok-kw">const</span> html = <span class="tok-fn">convert</span>(<span class="tok-str">'# Hello\n\nWorld **bold**'</span>, <span class="tok-str">'html'</span>, { full: <span class="tok-kw">true</span> });
+<span class="tok-kw">const</span> ast = <span class="tok-fn">parse</span>(<span class="tok-str">'# Hello'</span>);
+<span class="tok-kw">const</span> md = <span class="tok-fn">toMarkdown</span>(ast);</code></pre>
+                </div>
+              </div>
+            </details>
+
+            <details class="acc">
+              <summary class="acc-summary">
+                <span class="acc-num">02</span>
+                <span class="acc-title">CLI</span>
+                <span class="acc-desc">file conversion and demos</span>
+                <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"/>
+                </svg>
+              </summary>
+
+              <div class="acc-body">
+                <div class="code-window">
+                  <div class="code-chrome">
+                    <span class="code-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                    <span class="code-name">terminal</span>
+                    <button class="code-copy" type="button" aria-label="Copy CLI example">
+                      <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <rect x="9" y="9" width="11" height="11" rx="2"/>
+                        <path d="M5 15V5a2 2 0 0 1 2-2h10"/>
+                      </svg>
+                      <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                        <path d="m5 12 4 4 10-10"/>
+                      </svg>
+                    </button>
+                  </div>
+                  <pre class="code-body"><code><span class="tok-com"># convert a Markdown file to a full HTML page</span>
+mdcz input.md --to html --full --out page.html
+
+<span class="tok-com"># see a built-in demo</span>
+mdcz --demo</code></pre>
+                </div>
+              </div>
+            </details>
+
+            <details class="acc">
+              <summary class="acc-summary">
+                <span class="acc-num">03</span>
+                <span class="acc-title">Browser</span>
+                <span class="acc-desc">data-md and data-md-src</span>
+                <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"/>
+                </svg>
+              </summary>
+
+              <div class="acc-body">
+                <div class="code-window">
+                  <div class="code-chrome">
+                    <span class="code-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                    <span class="code-name">index.html</span>
+                    <button class="code-copy" type="button" aria-label="Copy browser example">
+                      <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <rect x="9" y="9" width="11" height="11" rx="2"/>
+                        <path d="M5 15V5a2 2 0 0 1 2-2h10"/>
+                      </svg>
+                      <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                        <path d="m5 12 4 4 10-10"/>
+                      </svg>
+                    </button>
+                  </div>
+                  <pre class="code-body"><code>&lt;script src="node_modules/zeromd/src/runtime/md-render.zero.js"&gt;&lt;/script&gt;
+
+&lt;div data-md="# Inline **markdown**"&gt;&lt;/div&gt;</code></pre>
+                </div>
+
+                <div class="callout">
+                  <span class="ic" aria-hidden="true">🔒</span>
+                  <span>
+                    Only load <strong>trusted generated JavaScript</strong> via
+                    <code>data-md-src</code>. Treat exported HTML as untrusted when
+                    the source content is untrusted.
+                  </span>
+                </div>
+              </div>
+            </details>
+
+            <details class="acc">
+              <summary class="acc-summary">
+                <span class="acc-num">04</span>
+                <span class="acc-title">Round-trip</span>
+                <span class="acc-desc">md → json → md</span>
+                <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"/>
+                </svg>
+              </summary>
+
+              <div class="acc-body">
+                <div class="code-window">
+                  <div class="code-chrome">
+                    <span class="code-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                    <span class="code-name">roundtrip.mjs</span>
+                    <button class="code-copy" type="button" aria-label="Copy round-trip example">
+                      <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <rect x="9" y="9" width="11" height="11" rx="2"/>
+                        <path d="M5 15V5a2 2 0 0 1 2-2h10"/>
+                      </svg>
+                      <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                        <path d="m5 12 4 4 10-10"/>
+                      </svg>
+                    </button>
+                  </div>
+                  <pre class="code-body"><code><span class="tok-kw">import</span> { convert } <span class="tok-kw">from</span> <span class="tok-str">'zeromd'</span>;
+
+<span class="tok-kw">const</span> json = <span class="tok-fn">convert</span>(md, <span class="tok-str">'json'</span>);
+<span class="tok-kw">const</span> back = <span class="tok-fn">convert</span>(json, <span class="tok-str">'md'</span>);
+
+<span class="tok-com">// json carries _meta, so the original source survives.</span></code></pre>
+                </div>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section class="section" id="formats">
+          <p class="sec-meta">04 — Formats</p>
+          <h2>Six formats. Both directions. One lossy edge, declared.</h2>
+          <p class="sec-lead">
+            Markdown is the hub. JSON, HTML, YAML, and JS round-trip losslessly.
+            CSV is intentionally lossy and best-effort on the way back.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Format</th>
+                  <th scope="col">Serialize</th>
+                  <th scope="col">Deserialize</th>
+                  <th scope="col">Fidelity</th>
+                  <th scope="col">Mechanism</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>md</td>
+                  <td class="yes">✅ yes</td>
+                  <td class="yes">✅ yes</td>
+                  <td><span class="badge ok">native</span></td>
+                  <td>hub format</td>
+                </tr>
+                <tr>
+                  <td>json</td>
+                  <td class="yes">✅ yes</td>
+                  <td class="yes">✅ yes</td>
+                  <td><span class="badge ok">lossless</span></td>
+                  <td>embedded <code>_meta</code></td>
+                </tr>
+                <tr>
+                  <td>html</td>
+                  <td class="yes">✅ yes</td>
+                  <td class="yes">✅ yes</td>
+                  <td><span class="badge ok">lossless</span></td>
+                  <td><code>MD_SOURCE</code> comment</td>
+                </tr>
+                <tr>
+                  <td>yml</td>
+                  <td class="yes">✅ yes</td>
+                  <td class="yes">✅ yes</td>
+                  <td><span class="badge ok">lossless</span></td>
+                  <td>structural fidelity</td>
+                </tr>
+                <tr>
+                  <td>js</td>
+                  <td class="yes">✅ yes</td>
+                  <td class="yes">✅ yes</td>
+                  <td><span class="badge ok">lossless</span></td>
+                  <td>embedded <code>raw</code></td>
+                </tr>
+                <tr>
+                  <td>csv</td>
+                  <td class="warn-text">⚠️ yes (lossy)</td>
+                  <td class="warn-text">⚠️ best-effort</td>
+                  <td><span class="badge warn">lossy</span></td>
+                  <td>flat tabular subset</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout">
+            <span class="ic" aria-hidden="true">⚠️</span>
+            <span>
+              <strong>Only CSV is lossy.</strong> It cannot represent nested lists,
+              block quotes, or rich inline structure. zeromd serializes the
+              representable subset and flags the rest — it does not fake fidelity.
+            </span>
+          </div>
+        </section>
+
+        <section class="section" id="architecture">
+          <p class="sec-meta">05 — Architecture</p>
+          <h2>Pipeline + Adapter. One path through the system.</h2>
+          <p class="sec-lead">
+            Every entry point walks the same route: input → parser → canonical AST
+            → transformer → serializer → output. Adapters are isolated, so a new
+            format never changes the core.
+          </p>
+
+          <figure class="diagram">
+            <svg viewBox="0 0 1000 270" role="img" aria-labelledby="pipeline-title pipeline-desc">
+              <title id="pipeline-title">zeromd core pipeline</title>
+              <desc id="pipeline-desc">Input formats flow through a parser into a canonical AST, then a transformer, serializer, and output format.</desc>
+
+              <defs>
+                <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5"
+                  markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M0 0 L10 5 L0 10 z" fill="#60a5fa"/>
