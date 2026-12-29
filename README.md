@@ -12,6 +12,10 @@
 
 ---
 
+<p align="center">
+  <img src="docs/assets/zeromd.gif" alt="zeromd converts Markdown to JSON, CSV, HTML, YAML, and JavaScript, then back to Markdown" width="720">
+</p>
+
 ## 📚 Table of Contents
 
 - [📦 Install](#-install)
