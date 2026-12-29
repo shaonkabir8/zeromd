@@ -21,5 +21,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Thi
 - Deserializers that turn each of those formats back into the AST.
 - `convert()` with automatic input format detection.
 - `mdcz` command-line tool.
-- Browser renderer, exported as `zeromd/browser`.
+- Browser renderer, exported as `@shaonkabir8/zeromd/browser`.
 - Zero runtime dependencies.
