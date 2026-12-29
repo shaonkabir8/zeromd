@@ -40,19 +40,26 @@ function inlineSer(n) {
 }
 
 export function toMarkdown(ast) {
+  // Renders a list, then its nested lists indented two spaces per level.
+  const renderList = (n, depth) => (n.items || []).map((it, idx) => {
+    const pad = '  '.repeat(depth);
+    const prefix = n.ordered ? (idx + 1) + '. ' : '- ';
+    const kids = it.children || [];
+    const text = kids
+      .filter((c) => c.type !== 'list')
+      .map((c) => (c.type === 'paragraph' ? (c.children || []).map(inlineSer).join('') : inlineSer(c)))
+      .join('');
+    const nested = kids.filter((c) => c.type === 'list').map((c) => renderList(c, depth + 1)).join('');
+    return pad + prefix + text + '\n' + nested;
+  }).join('');
+
   const ser = (n) => {
     switch (n.type) {
       case 'root': return (n.children || []).map(ser).join('');
       case 'heading': return '#'.repeat(n.depth) + ' ' + (n.children || []).map(inlineSer).join('') + '\n\n';
       case 'paragraph': return (n.children || []).map(inlineSer).join('') + '\n\n';
       case 'codeBlock': return '```' + (n.lang || '') + '\n' + n.value + '\n```\n\n';
-      case 'list': {
-        const items = (n.items || []).map((it, idx) => {
-          const prefix = n.ordered ? (idx + 1) + '. ' : '- ';
-          return prefix + (it.children || []).map(inlineSer).join('') + '\n';
-        }).join('');
-        return items + '\n';
-      }
+      case 'list': return renderList(n, 0) + '\n';
       case 'blockquote': {
         const inner = (n.children || []).map(ser).join('').trimEnd();
         return inner.split('\n').map((l) => '> ' + l).join('\n') + '\n\n';
