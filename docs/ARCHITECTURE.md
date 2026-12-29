@@ -36,7 +36,8 @@ JSON | CSV | HTML | YAML | JavaScript ──► deserializer ──┘
 
 ## Shared utilities
 
-- `src/utils/escape.js` escapes text for HTML and attributes. Every HTML path goes through it.
+- `src/utils/escape.js` escapes text for HTML and CSV output. The HTML and CSV serializers use it. The
+  browser renderer builds DOM nodes instead, so it never parses HTML strings.
 - `src/utils/yamlMini.js` reads and writes the YAML subset zeromd produces. It is not a general YAML parser.
 - `src/utils/domMini.js` parses the HTML subset zeromd produces, so `fromHtml` needs no DOM.
 
