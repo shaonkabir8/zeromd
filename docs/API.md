@@ -77,8 +77,8 @@ When it can't tell, it returns `md`.
 
 - `toPlainText(node)` returns the text content of a node without formatting.
 - `parseInline(text)` parses inline Markdown only (emphasis, code, links) and returns inline nodes.
-- `fromJs(source)` reads the JavaScript output format back into an AST. It evaluates the code it reads, so
-  only pass trusted input. See [SECURITY.md](../SECURITY.md).
+- `fromJs(source)` reads the JavaScript output format back into an AST. It scans the string for the data it
+  contains and never runs it.
 
 ## Command line
 
@@ -102,11 +102,28 @@ The input format is taken from the file extension (`.md`, `.json`, `.csv`, `.htm
 
 ## Browser renderer
 
+The `zeromd/browser` entry point is a classic script, not an ES module. Load it with a `<script>` tag. It
+sets a global, `window.MDRender`, and needs no build step.
+
 ```html
-<script type="module">
-  import { render } from 'zeromd/browser';
-</script>
+<script src="node_modules/zeromd/src/runtime/md-render.zero.js"></script>
+
+<!-- Markdown inline in the attribute -->
+<div data-md="# Hello **world**"></div>
+
+<!-- Markdown fetched from a URL -->
+<div data-md-src="./notes.md"></div>
 ```
 
-The browser renderer is about 3 KB and has no dependencies. See `src/runtime/md-render.zero.js` for the
-exported functions.
+Elements with `data-md` or `data-md-src` render automatically when the page loads. You can also call the
+functions yourself:
+
+| Function | Purpose |
+| --- | --- |
+| `MDRender.parse(markdown)` | Returns the AST. |
+| `MDRender.renderToDom(ast, target)` | Renders an AST into a DOM element. |
+| `MDRender.mount(element, { src })` | Fetches the Markdown at `src` and renders it into `element`. |
+| `MDRender.autoMount()` | Renders every `data-md` and `data-md-src` element not yet rendered. |
+
+Links are rendered only when their `http:` or `https:` protocol is safe. The renderer builds DOM nodes and
+never parses HTML strings, so it does not run markup from the Markdown.
