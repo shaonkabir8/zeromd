@@ -28,8 +28,8 @@ You can also open a [private advisory directly](https://github.com/shaonkabir8/z
 zeromd converts text. Input handling is where most risk sits, so the following are in scope:
 
 - HTML output that allows script injection, for example through `toHtml` or the browser renderer
-- Parser inputs that cause excessive memory or CPU use
-- Deserializers that execute or evaluate untrusted input (`fromJs`)
+- Parser or deserializer inputs that cause excessive memory or CPU use
+- Any path that executes or evaluates input it was given
 
 Problems in dependencies of the sites and tools that embed zeromd are out of scope unless zeromd itself
 is the cause.
