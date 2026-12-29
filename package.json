@@ -14,7 +14,9 @@
   "files": [
     "src",
     "bin",
-    "README.md"
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
   ],
   "engines": {
     "node": ">=18"
@@ -23,7 +25,8 @@
     "test": "node --test",
     "dev": "bash start.sh",
     "build:pages": "node scripts/build-pages.mjs",
-    "check": "npm test && npm run build:pages && npm pack --dry-run"
+    "check": "npm test && npm run build:pages && npm pack --dry-run",
+    "prepublishOnly": "npm test"
   },
   "dependencies": {},
   "devDependencies": {},
@@ -53,5 +56,9 @@
     "cli",
     "browser-renderer"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "author": "Shaon Kabir <shaonkabir8@users.noreply.github.com>",
+  "publishConfig": {
+    "access": "public"
+  }
 }
