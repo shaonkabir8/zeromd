@@ -4,10 +4,11 @@
 
 [![npm version](https://img.shields.io/npm/v/@shaonkabir8/zeromd.svg?style=flat-square&color=cb3837&logo=npm)](https://www.npmjs.com/package/@shaonkabir8/zeromd)
 [![npm downloads](https://img.shields.io/npm/dm/@shaonkabir8/zeromd.svg?style=flat-square&color=cb3837&logo=npm)](https://www.npmjs.com/package/@shaonkabir8/zeromd)
+[![CI](https://github.com/shaonkabir8/zeromd/actions/workflows/ci.yml/badge.svg)](https://github.com/shaonkabir8/zeromd/actions/workflows/ci.yml)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D18-339933.svg?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org)
 [![Zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg?style=flat-square)](package.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](LICENSE)
-[![GitHub Pages](https://img.shields.io/badge/docs-zeromd.js.org-222222.svg?style=flat-square&logo=githubpages&logoColor=white)](https://zeromd.js.org)
+[![Live site](https://img.shields.io/badge/site-shaonkabir8.github.io%2Fzeromd-222222.svg?style=flat-square&logo=githubpages&logoColor=white)](https://shaonkabir8.github.io/zeromd/)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-ff69b4.svg?style=flat-square)](https://github.com/shaonkabir8/zeromd/pulls)
 
 ---
@@ -18,7 +19,9 @@
 
 ## 📚 Table of Contents
 
+- [⚡ Quick start](#-quick-start)
 - [📦 Install](#-install)
+- [🧪 Examples](#-examples)
 - [🧑‍💻 Usage (JS API)](#-usage-js-api)
 - [🌐 Usage (Browser)](#-usage-browser)
 - [⌨️ Usage (CLI)](#-usage-cli)
@@ -29,6 +32,26 @@
 - [📄 License](#-license)
 
 ---
+
+## ⚡ Quick start
+
+```bash
+npm install @shaonkabir8/zeromd
+```
+
+```js
+import { convert } from '@shaonkabir8/zeromd';
+
+convert('# Hello **world**', 'html', { full: true });  // a complete HTML page
+convert('# Hello **world**', 'json');                  // the syntax tree, as JSON
+```
+
+## ✨ Why zeromd
+
+- **One tree, six formats.** Markdown is parsed once into an AST, then written as Markdown, JSON, CSV, HTML, YAML, or JavaScript. Any format converts to any other.
+- **No dependencies.** The package uses built-in Node.js modules only. The browser runtime is about 2.6 KB gzipped.
+- **Tested round trips.** Converting out and back is covered by the test suite, and `lossless` keeps the original source for an exact round trip in JSON, YAML, and HTML.
+- **Honest limits.** The [limits section](docs/ARCHITECTURE.md#testing) and the [CHANGELOG](CHANGELOG.md) say what is not supported yet.
 
 ## 📦 Install
 
@@ -278,6 +301,15 @@ Add **one adapter** implementing `serialize(ast)` and `deserialize(input)`. Regi
 </details>
 
 ---
+
+## 🧪 Examples
+
+Runnable examples live in [`examples/`](examples):
+
+| File | What it shows |
+| --- | --- |
+| [`basic.mjs`](examples/basic.mjs) | Every output format, plus a round-trip check. Run `node examples/basic.mjs` after cloning. |
+| [`browser.html`](examples/browser.html) | The browser renderer with no build step. Open it through a local web server. |
 
 ## 🤝 Contributing & Docs
 
