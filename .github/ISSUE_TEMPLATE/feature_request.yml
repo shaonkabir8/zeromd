@@ -1,0 +1,49 @@
+name: Feature request
+description: Suggest a new format, option, or capability
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: zeromd is zero-dependency by design. Proposals that add a runtime dependency need a strong case.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the task you are trying to do, not the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Show example input and the output you expect, if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Area
+      options:
+        - Parser (Markdown syntax)
+        - Serializer (new or changed output format)
+        - Deserializer (new input format)
+        - CLI
+        - Browser renderer
+        - Documentation or site
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and found no duplicate.
+          required: true
+        - label: This keeps zeromd free of runtime dependencies.
+          required: true
