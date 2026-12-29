@@ -15,9 +15,17 @@ function blockRows(ast) {
         rows.push(['code', '0', n.value, parent || '']);
         break;
       case 'list':
-        rows.push(['list', '0', String((n.items || []).length), parent || '']);
-        (n.items || []).forEach((it) => walk(it, 'list'));
+        rows.push(['list', '0', '', parent || '']);
+        // Items of a nested list are labeled 'item' so the reader can tell them apart from top-level items.
+        (n.items || []).forEach((it) => walk(it, parent === 'item' ? 'item' : 'list'));
         break;
+      case 'listItem': {
+        // Item text lives in its paragraphs. Nested lists get their own rows below this one.
+        const text = (n.children || []).filter((c) => c.type !== 'list').map(toPlainText).join(' ');
+        rows.push(['item', '0', text, parent || '']);
+        (n.children || []).filter((c) => c.type === 'list').forEach((c) => walk(c, 'item'));
+        break;
+      }
       case 'hr':
         rows.push(['hr', '0', '', parent || '']);
         break;
