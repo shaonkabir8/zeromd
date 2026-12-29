@@ -24,29 +24,29 @@
     var nodes = [];
     var buf = '';
     var i = 0;
-    function flush() { if (buf !== '') { nodes.push(buf); buf = ''; } }
+    function flush() { if (buf !== '') { nodes.push({ type: 'text', value: buf }); buf = ''; } }
     while (i < md.length) {
       if (md.startsWith('**', i)) {
         var end = md.indexOf('**', i + 2);
-        if (end !== -1) { flush(); nodes.push(el('strong', null, inline(md.slice(i + 2, end)))); i = end + 2; continue; }
+        if (end !== -1) { flush(); nodes.push({ type: 'strong', children: inline(md.slice(i + 2, end)) }); i = end + 2; continue; }
       }
       if (md[i] === '`') {
         var e2 = md.indexOf('`', i + 1);
-        if (e2 !== -1) { flush(); nodes.push(el('code', null, [md.slice(i + 1, e2)])); i = e2 + 1; continue; }
+        if (e2 !== -1) { flush(); nodes.push({ type: 'code', value: md.slice(i + 1, e2) }); i = e2 + 1; continue; }
       }
       if (md[i] === '!' && md[i + 1] === '[') {
         var c1 = md.indexOf('](', i + 2);
         var rp = c1 !== -1 ? md.indexOf(')', c1 + 2) : -1;
-        if (rp !== -1) { flush(); nodes.push(el('img', { src: md.slice(c1 + 2, rp), alt: md.slice(i + 2, c1) })); i = rp + 1; continue; }
+        if (rp !== -1) { flush(); nodes.push({ type: 'image', src: md.slice(c1 + 2, rp), alt: md.slice(i + 2, c1) }); i = rp + 1; continue; }
       }
       if (md[i] === '[') {
         var c2 = md.indexOf('](', i + 1);
         var rp2 = c2 !== -1 ? md.indexOf(')', c2 + 2) : -1;
-        if (rp2 !== -1) { flush(); nodes.push(el('a', { href: md.slice(c2 + 2, rp2) }, inline(md.slice(i + 1, c2)))); i = rp2 + 1; continue; }
+        if (rp2 !== -1) { flush(); nodes.push({ type: 'link', href: md.slice(c2 + 2, rp2), children: inline(md.slice(i + 1, c2)) }); i = rp2 + 1; continue; }
       }
       if (md[i] === '*') {
         var e3 = md.indexOf('*', i + 1);
-        if (e3 !== -1 && e3 !== i + 1) { flush(); nodes.push(el('em', null, inline(md.slice(i + 1, e3)))); i = e3 + 1; continue; }
+        if (e3 !== -1 && e3 !== i + 1) { flush(); nodes.push({ type: 'em', children: inline(md.slice(i + 1, e3)) }); i = e3 + 1; continue; }
       }
       buf += md[i];
       i++;
