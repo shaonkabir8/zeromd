@@ -28,9 +28,20 @@ export async function siteFiles() {
       else if (item.name.endsWith('.js')) await add(child.join('/'), ...child);
     }
   }
-  await add('index.html', 'site', 'index.html');
+  await collectSite();
   for (const page of pages) await add('web/' + page + '.html', 'web', page + '.html');
   for (const asset of assets) await add('web/assets/' + asset, 'web', 'assets', asset);
+  async function collectSite(parts = ['site']) {
+    const path = join(root, ...parts);
+    if (!(await lstat(path)).isDirectory()) throw new Error('Not a regular site directory: ' + path);
+    for (const item of await readdir(path, { withFileTypes: true })) {
+      if (!/^[\w.-]+$/.test(item.name) || item.name.startsWith('.')) continue;
+      if (parts.length === 1 && item.name === 'CNAME') continue; // build-pages writes CNAME itself
+      const child = [...parts, item.name];
+      if (item.isDirectory()) await collectSite(child);
+      else await add(child.slice(1).join('/'), ...child);
+    }
+  }
   await collectSource(['src']);
   if (!result.has('src/index.js') || !result.has('src/runtime/md-render.zero.js')) throw new Error('Missing public JavaScript entry points.');
   return result;
