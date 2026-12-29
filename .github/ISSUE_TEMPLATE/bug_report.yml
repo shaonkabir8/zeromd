@@ -19,7 +19,7 @@ body:
     attributes:
       label: Where did it happen?
       options:
-        - JS API (import from "zeromd")
+        - JS API (import from "@shaonkabir8/zeromd")
         - CLI (mdcz)
         - Browser renderer (zeromd/browser)
         - Web tool (web/)
