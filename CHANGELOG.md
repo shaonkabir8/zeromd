@@ -7,6 +7,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Thi
 
 ## [Unreleased]
 
+### Changed
+
+- Published as `@shaonkabir8/zeromd`. The unscoped name `zeromd` was rejected by npm as too similar to an existing package.
+
 ### Added
 
 - Documentation: contributing guide, code of conduct, security policy, API reference, architecture guide.
