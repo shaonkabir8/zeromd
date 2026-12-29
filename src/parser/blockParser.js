@@ -17,11 +17,13 @@ function splitRow(line) {
   return s.split('|').map((c) => c.trim());
 }
 
-function parseList(lines, i, isOrdered, pat) {
+function parseList(lines, i, isOrdered, pat, minIndent = 0) {
   const items = [];
   while (i < lines.length) {
     const m = pat.exec(lines[i]);
     if (!m) break;
+    // A nested list ends at the first line indented less than its own items.
+    if (lines[i].length - lines[i].replace(/^ +/, '').length < minIndent) break;
     let content = m[1];
     const next = lines[i + 1];
     if (next !== undefined) {
@@ -31,7 +33,7 @@ function parseList(lines, i, isOrdered, pat) {
       if (mm && indentNext >= indentCur + 2 && indentNext > 0) {
         const rest = next.trim();
         const nestedPat = /^\d+\.\s+/.test(rest) ? OL : UL;
-        const [sub, ni] = parseList(lines.slice(i + 1), 0, /^\d+\.\s+/.test(rest), nestedPat);
+        const [sub, ni] = parseList(lines.slice(i + 1), 0, /^\d+\.\s+/.test(rest), nestedPat, indentNext);
         items.push(listItem([paragraph(parseInline(content)), sub]));
         i = i + 1 + ni;
         continue;
