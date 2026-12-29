@@ -275,6 +275,15 @@ Add **one adapter** implementing `serialize(ast)` and `deserialize(input)`. Regi
 
 ---
 
+## 🤝 Contributing & Docs
+
+- [API reference](docs/API.md): functions, options, and the CLI
+- [Architecture](docs/ARCHITECTURE.md): how the parser, AST, and serializers fit together
+- [Contributing](CONTRIBUTING.md): setup, tests, and commit conventions
+- [Changelog](CHANGELOG.md): what changed in each release
+- [Security policy](SECURITY.md): how to report a vulnerability privately
+- [Code of conduct](CODE_OF_CONDUCT.md)
+
 ## 📄 License
 
 [MIT](LICENSE) © zeromd
