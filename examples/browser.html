@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>zeromd browser example</title>
+  <style>
+    body { font: 16px/1.6 system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; }
+    .note { border-left: 3px solid #a78bfa; padding-left: 1rem; color: #555; }
+  </style>
+</head>
+<body>
+  <!-- No build step. The runtime attaches window.MDRender and renders data-md elements on load. -->
+  <script src="../src/runtime/md-render.zero.js"></script>
+
+  <div data-md="# Hello from **zeromd**
+
+Rendered in the browser with no build step.
+
+- zero dependencies
+- one tree, six formats"></div>
+
+  <div class="note" data-md="Markdown inside an attribute works too. Links are checked before they render."></div>
+</body>
+</html>
