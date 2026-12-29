@@ -29,7 +29,7 @@ JSON | CSV | HTML | YAML | JavaScript ──► deserializer ──┘
 | Entry point | Source | Used by |
 | --- | --- | --- |
 | `zeromd` (default export) | `src/index.js` | Node.js and bundlers |
-| `zeromd/browser` | `src/runtime/md-render.zero.js` | Browsers, with no build step |
+| `@shaonkabir8/zeromd/browser` | `src/runtime/md-render.zero.js` | Browsers, with no build step |
 | `mdcz` | `bin/mdcz.js` | Terminal |
 | `web/` | Static pages that import the package | The browser tool |
 | `site/` | Static landing page | GitHub Pages |
