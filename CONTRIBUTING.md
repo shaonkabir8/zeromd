@@ -29,7 +29,7 @@ npm run check         # tests, Pages build, and a dry-run pack
 | `src/parser/` | Markdown to AST (block and inline parsers) |
 | `src/serializers/` | AST to JSON, CSV, HTML, YAML, JavaScript |
 | `src/deserializers/` | JSON, CSV, HTML, YAML, JavaScript back to AST |
-| `src/runtime/` | Browser renderer, exported as `zeromd/browser` |
+| `src/runtime/` | Browser renderer, exported as `@shaonkabir8/zeromd/browser` |
 | `src/utils/` | Shared escaping and mini YAML and DOM helpers |
 | `bin/mdcz.js` | Command-line tool |
 | `web/` | Browser tool pages |
