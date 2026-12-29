@@ -58,3 +58,13 @@ JSON | CSV | HTML | YAML | JavaScript ──► deserializer ──┘
 | `tests/serializer.test.js` | Output of each format |
 | `tests/roundtrip.test.js` | Markdown to format and back |
 | `tests/unicode.test.js` | Non-ASCII text |
+
+## Known limits
+
+- **Not a full CommonMark implementation.** It covers headings, lists (with one level of nesting in CSV),
+  block quotes, code, tables, emphasis, links, and images. Edge cases in the specification may differ.
+- **CSV is flat.** Nesting deeper than one level is flattened. Ordered lists are written as unordered rows.
+- **YAML support is a subset.** It reads and writes what zeromd produces. It is not a general YAML parser.
+- **Lossless output is opt-in.** Without `lossless`, the output keeps the structure but not the original text.
+
+Report a limit you hit as a bug, with a minimal input, using the issue template.
