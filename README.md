@@ -2,8 +2,8 @@
 
 > 🪶 Zero-dependency bidirectional Markdown converter (JSON / CSV / HTML / YML / JS).
 
-[![npm version](https://img.shields.io/npm/v/zeromd.svg?style=flat-square&color=cb3837&logo=npm)](https://www.npmjs.com/package/zeromd)
-[![npm downloads](https://img.shields.io/npm/dm/zeromd.svg?style=flat-square&color=cb3837&logo=npm)](https://www.npmjs.com/package/zeromd)
+[![npm version](https://img.shields.io/npm/v/@shaonkabir8/zeromd.svg?style=flat-square&color=cb3837&logo=npm)](https://www.npmjs.com/package/@shaonkabir8/zeromd)
+[![npm downloads](https://img.shields.io/npm/dm/@shaonkabir8/zeromd.svg?style=flat-square&color=cb3837&logo=npm)](https://www.npmjs.com/package/@shaonkabir8/zeromd)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D18-339933.svg?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org)
 [![Zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg?style=flat-square)](package.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](LICENSE)
@@ -29,7 +29,7 @@
 ## 📦 Install
 
 ```bash
-npm install zeromd
+npm install @shaonkabir8/zeromd
 ```
 
 ---
@@ -37,7 +37,7 @@ npm install zeromd
 ## 🧑‍💻 Usage (JS API)
 
 ```js
-import { convert, parse, toMarkdown } from 'zeromd';
+import { convert, parse, toMarkdown } from '@shaonkabir8/zeromd';
 
 const html = convert('# Hello\n\nWorld **bold**', 'html', { full: true });
 const ast = parse('# Hello');
@@ -49,7 +49,7 @@ const md = toMarkdown(ast);
 ## 🌐 Usage (Browser)
 
 ```html
-<script src="node_modules/zeromd/src/runtime/md-render.zero.js"></script>
+<script src="node_modules/@shaonkabir8/zeromd/src/runtime/md-render.zero.js"></script>
 <div data-md="# Inline **markdown**"></div>
 ```
 
@@ -226,7 +226,7 @@ Yes — **zero runtime deps and zero dev deps**. Everything is built on Node.js 
 Yes. Load the runtime and add `data-md` (inline) or `data-md-src` (fetch) attributes:
 
 ```html
-<script src="node_modules/zeromd/src/runtime/md-render.zero.js"></script>
+<script src="node_modules/@shaonkabir8/zeromd/src/runtime/md-render.zero.js"></script>
 <div data-md="# Inline **markdown**"></div>
 ```
 
@@ -296,7 +296,7 @@ Add **one adapter** implementing `serialize(ast)` and `deserialize(input)`. Regi
 
 **🪶 Zero-dependency bidirectional Markdown converter**
 
-[![npm](https://img.shields.io/npm/v/zeromd.svg?style=for-the-badge&color=cb3837&logo=npm)](https://www.npmjs.com/package/zeromd)
+[![npm](https://img.shields.io/npm/v/@shaonkabir8/zeromd.svg?style=for-the-badge&color=cb3837&logo=npm)](https://www.npmjs.com/package/@shaonkabir8/zeromd)
 [![docs](https://img.shields.io/badge/docs-zeromd.js.org-222222.svg?style=for-the-badge&logo=githubpages&logoColor=white)](https://zeromd.js.org)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge)](LICENSE)
 
