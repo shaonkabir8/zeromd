@@ -1,5 +1,5 @@
 {
-  "name": "zeromd",
+  "name": "@shaonkabir8/zeromd",
   "version": "1.0.0",
   "description": "Zero-dependency bidirectional Markdown converter (JSON/CSV/HTML/YML/JS)",
   "type": "module",
