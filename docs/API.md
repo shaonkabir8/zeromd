@@ -1,10 +1,10 @@
 # API reference
 
 zeromd exports its public functions from the package root. The browser renderer is a separate entry
-point, `zeromd/browser`.
+point, `@shaonkabir8/zeromd/browser`.
 
 ```js
-import { convert, parse, serialize, deserialize, detectFormat, toMarkdown } from 'zeromd';
+import { convert, parse, serialize, deserialize, detectFormat, toMarkdown } from '@shaonkabir8/zeromd';
 
 convert('# Hello', 'json');            // Markdown in, JSON out
 convert(jsonString, 'md');             // JSON in, Markdown out
@@ -44,7 +44,7 @@ convert('# Title', 'html', { lossless: true });   // embeds the source in <!--MD
 Returns the AST root for a Markdown string.
 
 ```js
-import { parse, walk } from 'zeromd';
+import { parse, walk } from '@shaonkabir8/zeromd';
 
 const ast = parse('# Hello **world**');
 walk(ast, (node) => console.log(node.type));
@@ -62,7 +62,7 @@ Turns an AST into a string in the given format. Accepts the same options as `con
 Turns a string in the given format into an AST. `fromFormat` is one of the names in the table above.
 
 ```js
-import { deserialize, toMarkdown } from 'zeromd';
+import { deserialize, toMarkdown } from '@shaonkabir8/zeromd';
 
 const ast = deserialize('{"type":"root","children":[]}', 'json');
 toMarkdown(ast);
@@ -102,11 +102,11 @@ The input format is taken from the file extension (`.md`, `.json`, `.csv`, `.htm
 
 ## Browser renderer
 
-The `zeromd/browser` entry point is a classic script, not an ES module. Load it with a `<script>` tag. It
+The `@shaonkabir8/zeromd/browser` entry point is a classic script, not an ES module. Load it with a `<script>` tag. It
 sets a global, `window.MDRender`, and needs no build step.
 
 ```html
-<script src="node_modules/zeromd/src/runtime/md-render.zero.js"></script>
+<script src="node_modules/@shaonkabir8/zeromd/src/runtime/md-render.zero.js"></script>
 
 <!-- Markdown inline in the attribute -->
 <div data-md="# Hello **world**"></div>
