@@ -15,6 +15,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Thi
 
 - Documentation: contributing guide, code of conduct, security policy, API reference, architecture guide.
 - Issue and pull request templates.
+- Runnable examples in `examples/` (Node.js and browser).
+- Continuous integration on every push and pull request, on Node.js 18, 20, and 22.
+
+### Fixed
+
+- Nested lists: a list no longer swallows the top-level items that follow it.
+- Markdown output keeps nested lists instead of dropping them.
+- CSV output keeps the text of every list item, and CSV input rebuilds list items.
+- The browser renderer shows text in headings, paragraphs, and list items.
 
 ## [1.0.0]
 
