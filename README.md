@@ -50,8 +50,8 @@ convert('# Hello **world**', 'json');                  // the syntax tree, as JS
 
 - **One tree, six formats.** Markdown is parsed once into an AST, then written as Markdown, JSON, CSV, HTML, YAML, or JavaScript. Any format converts to any other.
 - **No dependencies.** The package uses built-in Node.js modules only. The browser runtime is about 2.6 KB gzipped.
-- **Tested round trips.** Converting out and back is covered by the test suite, and `lossless` keeps the original source for an exact round trip in JSON, YAML, and HTML.
-- **Honest limits.** The [limits section](docs/ARCHITECTURE.md#testing) and the [CHANGELOG](CHANGELOG.md) say what is not supported yet.
+- **Tested round trips.** Converting out and back is covered by the test suite. With `lossless`, JSON, YAML, and HTML keep the original source, so the Markdown you get back matches the canonical form.
+- **Honest limits.** The [known limits](docs/ARCHITECTURE.md#known-limits) are listed in the architecture guide.
 
 ## 📦 Install
 
