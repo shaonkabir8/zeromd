@@ -1,4 +1,4 @@
-import { root, heading, paragraph, list, codeBlock, hr, table, blockquote } from '../parser/ast.js';
+import { root, heading, paragraph, list, listItem, codeBlock, hr, table, blockquote } from '../parser/ast.js';
 import { parseInline } from '../parser/inlineParser.js';
 
 function parseCsv(text) {
@@ -35,6 +35,10 @@ export function fromCsv(csv) {
   const blocks = [];
   const isBlocks = header.join(',') === 'type,level,content,parent';
   const isTables = header.join(',') === 'table,row,col,value';
+  // List state. A CSV row records only its immediate parent type, so this rebuilds one level of nesting.
+  let topList = null;
+  let nestedList = null;
+  let lastItem = null;
   for (let i = 1; i < rows.length; i++) {
     const r = rows[i];
     if (isBlocks) {
@@ -45,7 +49,28 @@ export function fromCsv(csv) {
         case 'heading': blocks.push(heading(level, parseInline(content))); break;
         case 'paragraph': blocks.push(paragraph(parseInline(content))); break;
         case 'code': blocks.push(codeBlock('', content)); break;
-        case 'list': blocks.push(list(false, [])); break;
+        case 'list':
+          if ((r[3] || '').trim() === 'item' && lastItem) {
+            nestedList = list(false, []);
+            lastItem.children.push(nestedList);
+          } else {
+            topList = list(false, []);
+            nestedList = null;
+            blocks.push(topList);
+          }
+          break;
+        case 'item': {
+          const item = listItem([paragraph(parseInline(content))]);
+          if ((r[3] || '').trim() === 'item' && nestedList) {
+            nestedList.items.push(item);
+          } else {
+            if (!topList) { topList = list(false, []); blocks.push(topList); }
+            topList.items.push(item);
+            nestedList = null;
+          }
+          lastItem = item;
+          break;
+        }
         case 'hr': blocks.push(hr()); break;
         case 'table': blocks.push(table([], [])); break;
         case 'blockquote': blocks.push(blockquote([paragraph(parseInline(content))])); break;
