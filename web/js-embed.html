@@ -49,7 +49,7 @@ This **markdown** renders via zeromd.
         const md = src.value || '';
         const js = convert(md, 'js', { originalMarkdown: md });
         jsout.textContent = js;
-        snippet.textContent = '<div data-md-src="./post.md.js"></div>\n<script src="./node_modules/zeromd/src/runtime/md-render.zero.js"><\/script>';
+        snippet.textContent = '<div data-md-src="./post.md.js"></div>\n<script src="./node_modules/@shaonkabir8/zeromd/src/runtime/md-render.zero.js"><\/script>';
       } catch (e) {
         jsout.textContent = 'Error: ' + e.message;
       }
